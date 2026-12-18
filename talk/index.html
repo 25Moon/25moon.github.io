@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Two Touch">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
+<link id="boardManifest" rel="manifest" href="manifest.webmanifest">
 <title>Two Touch • Communication board</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#172645;background:#f1f5fc;--ink:#172645;--blue:#304fc7;--line:#c9d3e6;--gap:clamp(10px,1.9vmin,22px);--radius:clamp(16px,2.6vmin,28px);--sub:#485d7d;color-scheme:light}
@@ -229,6 +229,9 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 #speak small{display:block;margin-top:3px;font-size:clamp(13px,1.22vw,20px);font-weight:600;letter-spacing:0;line-height:1}
 @media(max-width:700px){#speak:has(small) svg{display:none}}
 @media(min-width:701px) and (max-width:820px){#full[aria-label^="Exit"] span{display:none}#full[aria-label^="Exit"]{width:46px}}
+#linkState{display:block;margin-top:2px;font-size:clamp(12px,1.08vw,16px);letter-spacing:0;line-height:1.12;font-weight:650;color:#146245}
+#linkState[data-state="loading"]{color:#3a5385}#linkState[data-state="failed"]{color:#8e460e}
+@media(max-width:380px){#linkState{font-size:11px}}
 </style>
 <script defer src="english.js"></script>
 <script defer src="voice.js"></script>
@@ -236,7 +239,7 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 <body>
 <main id="app">
 <header>
-<h1 class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M4 14C4 7 9 3 15 3h11c7 0 11 5 11 11v9c0 6-4 11-11 11H16L8 39V32C5 30 4 27 4 23Z"/><path stroke="white" stroke-width="3.4" d="M13 16v5m7-10v15m7-12v9"/></svg>Two Touch</h1>
+<h1 class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M4 14C4 7 9 3 15 3h11c7 0 11 5 11 11v9c0 6-4 11-11 11H16L8 39V32C5 30 4 27 4 23Z"/><path stroke="white" stroke-width="3.4" d="M13 16v5m7-10v15m7-12v9"/></svg><span>Two Touch<small id="linkState" role="status" hidden></small></span></h1>
 <nav aria-label="Communication modes">
 <button data-mode="reply" data-icon="talk" aria-pressed="true">Yes / No</button>
 <button data-mode="phrases" data-icon="grid">Phrases</button>
@@ -293,7 +296,7 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 <ol><li>Open this board in Safari and tap <strong>Share</strong>.</li>
 <li>Tap <strong>Add to Home Screen</strong>. Look under <strong>View More</strong> if needed.</li>
 <li>Turn on <strong>Open as Web App</strong> if shown. Tap <strong>Add</strong>.</li>
-<li>Tap <strong>Two Touch</strong> on the Home Screen. Load your personal voice there.</li></ol>
+<li>Tap <strong>Two Touch</strong> on the Home Screen. To use a personal voice, start from your private link.</li></ol>
 <button type="button" class="primary" id="tipsDone">Back to board</button>
 </dialog>
 <dialog id="confirm" aria-labelledby="ctitle">
@@ -304,7 +307,7 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 <div class="bar"><h2 id="otitle">Settings &amp; help</h2><button class="primary" id="close">Done</button></div>
 <section aria-labelledby="packTitle" id="voicePack">
 <h3 id="packTitle">Personal voice</h3>
-<p id="packHint">Open a private Two Touch voice file to use AI speech for familiar replies. The file stays on your device.</p>
+<p id="packHint">Open a private Two Touch voice file to use AI speech for familiar replies. The board reads the file locally.</p>
 <input type="file" id="packInput" hidden>
 <div class="row">
 <button class="primary" id="packLoad" type="button">Load voice</button>
@@ -315,7 +318,7 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 <label class="switchline" id="saveVoiceRow" hidden><input id="keepPack" type="checkbox"><span>Remember voice in this browser<span class="hint">Only on a device you trust. Anyone using the board here can play the voice.</span></span></label>
 <details id="liveSpeech" hidden>
 <summary>Use for new sentences</summary>
-<p>Optional AI speech runs on this device. This loads a large English model from Hugging Face and a player from jsDelivr. Use Wi-Fi. Your words and voice stay here.</p>
+<p>AI speech runs on this device. This loads a large English model from Hugging Face and a player from jsDelivr. Use Wi-Fi. Your words and voice stay here.</p>
 <p>New speech can take a few seconds and may pronounce words incorrectly. Check the message on screen. Saved replies always play first.</p>
 <div class="row"><button id="startLive" type="button">Enable for this session</button></div>
 <p id="engineStatus" role="status"></p>
@@ -353,9 +356,9 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 <label class="switchline"><input id="predict" type="checkbox" checked><span>Suggest words<span class="hint">Tap a suggestion to complete the word and add a space. Your letters stay unchanged until you choose one.</span></span></label>
 <label class="switchline"><input id="guard" type="checkbox"><span>Ignore repeated taps<span class="hint">Pause for half a second after a selection to reduce accidental touches.</span></span></label>
 <h3>Full screen on iPad</h3>
-<p>Tap Full screen on the board. To open without browser bars every time, use Safari’s Share menu and choose Add to Home Screen. Choose Open as Web App if offered. Load your voice after launching from the new icon.</p>
+<p>Tap Full screen on the board. To open without browser bars every time, use Safari’s Share menu and choose Add to Home Screen. Choose Open as Web App if offered. If you have a personal link, add the board from that link.</p>
 <h3>Speaking</h3>
-<p>Tap Speak to read the message. Auto-speak reads a quick reply or phrase when you select it. Spelling always waits for Speak.</p>
+<p>Tap Speak to read the message. Auto-speak reads a quick reply or phrase when you select it. It starts on when you open a personal voice link. Spelling always waits for Speak.</p>
 <p>Voice preferences are saved on this device when possible. The board does not save or send your messages. If you can’t hear the voice, check your volume and try Calm.</p>
 <h3>Helping someone spell</h3>
 <p>In A–Z, point to each row slowly. Wait for a clear yes, then point to each letter in that row. Tap the letter they choose and check it with them.</p>
@@ -623,11 +626,12 @@ function showControls(){
   }
 }
 function speechLabel(){
+  linkIndicator();
   const line=message().trim();
   const individual=!isSpelling()&&recordings.has(line.toUpperCase());
   const personal=pack&&!individual&&(pack.clips[normalized(line)]||(engineReady&&isSpelling()&&line.length>1));
   const kind=individual?'Recording':personal?'AI voice':'Fallback';
-  const extra=pack&&line?'<small aria-hidden="true">'+kind+'</small>':'';
+  const extra=opening?'<small aria-hidden="true">Loading…</small>':pack&&line?'<small aria-hidden="true">'+kind+'</small>':'';
   $('speak').innerHTML=talking&&!testing?icon('mute')+'Stop':icon('speaker')+'<span>Speak'+extra+'</span>';
   $('speak').title=pack&&line?kind:'';
   $('speak').disabled=!message().trim();
@@ -637,6 +641,7 @@ function speechLabel(){
 }
 function hush(){
   if(!talking)return;
+  if(talking.waiting&&/^(Loading the voice|Preparing speech)/.test($('toast').textContent))$('toast').hidden=true;
   if(talking.live){engine?.postMessage({type:'stop'});if($('toast').textContent.startsWith('Preparing speech'))$('toast').hidden=true}
   talking=null;testing=false;clearTimeout(spokenTimer);
   try{if(activeSource){activeSource.stop();activeSource=null}}catch{}
@@ -711,7 +716,7 @@ async function recorded(txt,job){
   }catch{if(talking===job)notice('Audio unavailable. Read the message on screen.')}
   finally{if(talking===job){talking=null;testing=false;speechLabel()}}
 }
-function read(sample=false){
+function read(sample=false,noWait=false){
   const txt=sample==='clip'?$('recKey').value:sample?'I have a question':message().trim();if(!txt)return;
   hush();readyAudio();testing=sample;
   const job={};talking=job;speechLabel();
@@ -719,6 +724,12 @@ function read(sample=false){
   const key=txt.toUpperCase();
   if(sample==='clip'||(!sample&&!isSpelling()))job.clip=recordings.get(key);
   if(!job.clip&&(!sample||sample==='pack')&&pack)job.clip=pack.clips[normalized(txt)];
+  if(!sample&&!job.clip&&!noWait&&linked&&(opening||(isSpelling()&&engine&&!engineReady))){
+    job.waiting=true;
+    note(opening?'Loading the voice…':'Preparing speech… Tap Stop to cancel.');
+    spokenTimer=setTimeout(()=>{if(talking===job){resumeSpeech()}},opening?4000:6500);
+    return;
+  }
   const known=w=>Object.prototype.hasOwnProperty.call(window.wordAudio||{},w);
   // A typed phrase can match a built-in clip even without punctuation.
   const clipKey=known(key)?key:(!sample&&isSpelling()&&Object.keys(window.wordAudio||{}).find(k=>k.replace(/[’'?]/g,'')===key));
@@ -822,15 +833,117 @@ function parsePack(raw){
   }
   return {format:f.format,clips,profile:f.profile||''};
 }
+// A personal link keeps the decryption key in the URL fragment. Only the fixed
+// encrypted file is public. No key, prompt or decrypted clip goes into a request.
+let linked=false,opening=false,linkFailed=false,startOnSpell=false,openAttempt=0;
+let sealedPromise=null;
+function linkIndicator(){
+  const state=$('linkState');
+  state.hidden=!linked;
+  if(!linked)return;
+  const label=opening?'Loading voice…':linkFailed?'Fallback voice':
+    !isSpelling()||engineReady?'AI voice ready':engine?'Replies ready':'AI replies';
+  if(state.textContent!==label)state.textContent=label;
+  state.dataset.state=linkFailed?'failed':opening?'loading':'ready';
+}
+function fetchEnvelope(){
+  if(sealedPromise)return sealedPromise;
+  sealedPromise=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='./voice-data.js';
+    script.integrity='sha384-Hn88gNpMBmYptgtNStSzQO5bZ1za3NK0orygFmeriK7NgRWOBPMn+v49xyh3+kHR';
+    script.referrerPolicy='no-referrer';
+    script.async=true;
+    const timer=setTimeout(()=>finish(false),18000);
+    function finish(valid){
+      clearTimeout(timer);script.onload=script.onerror=null;script.remove();
+      const value=window.twoTouchEncrypted;
+      delete window.twoTouchEncrypted;
+      if(valid&&typeof value==='string')resolve(value);
+      else{sealedPromise=null;reject(Error('Voice data unavailable'))}
+    }
+    script.onload=()=>finish(true);
+    script.onerror=()=>finish(false);
+    document.head.append(script);
+  });
+  return sealedPromise;
+}
+async function openEnvelope(token,box){
+  const raw=bytesOf(token.replace(/-/g,'+').replace(/_/g,'/')+'=');
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  raw.fill(0);
+  const bytes=bytesOf(box);
+  const options={name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode('Two Touch speech v1')};
+  const plain=await crypto.subtle.decrypt(options,key,bytes.subarray(12));
+  try{return parsePack(new TextDecoder().decode(plain))}
+  finally{new Uint8Array(plain).fill(0)}
+}
+function autoStartSpeech(){
+  if(!linked||!pack?.profile||!startOnSpell||!isSpelling()||engine)return;
+  startOnSpell=false;
+  startEngine();
+}
+function resumeSpeech(){
+  if(talking?.waiting)read(false,true);
+}
+function endPrivateMode(){
+  if(!linked)return;
+  ++openAttempt;packVersion++;hush();stopEngine();
+  linked=opening=linkFailed=startOnSpell=false;
+  pack=null;packSaved=false;sealedPromise=null;
+  instant=false;$('auto').setAttribute('aria-checked','false');
+  $('boardManifest').href='manifest.webmanifest';
+  $('liveSpeech').open=false;
+  restoreLocalVoice();showPack();voiceExplanation();linkIndicator();
+}
+function exitLink(){
+  try{window.history.replaceState(null,'',window.location.pathname+window.location.search)}
+  catch{window.location.hash=''}
+  endPrivateMode();
+}
+async function checkVoiceLink(){
+  const hash=window.location?.hash||'';
+  if(!hash.startsWith('#v1-')){endPrivateMode();return}
+  const ticket=++openAttempt,match=/^#v1-([a-zA-Z0-9_-]{43})$/.exec(hash);
+  packVersion++;hush();stopEngine();pack=null;packSaved=false;
+  linked=opening=true;linkFailed=false;startOnSpell=true;
+  $('boardManifest').href='personal.webmanifest';
+  instant=true;$('auto').setAttribute('aria-checked','true');
+  showPack();voiceExplanation();
+  try{
+    if(!match||!window.crypto?.subtle)throw Error('Unsupported link');
+    const next=await openEnvelope(match[1],await fetchEnvelope());
+    if(ticket!==openAttempt)return;
+    pack=next;opening=false;
+    showPack();voiceExplanation();autoStartSpeech();
+  }catch{
+    if(ticket!==openAttempt)return;
+    opening=false;linkFailed=true;instant=false;
+    $('auto').setAttribute('aria-checked','false');
+    showPack();voiceExplanation();
+    note('Using the fallback voice. Open the full private link to try again.');
+  }
+  resumeSpeech();
+}
+
 function showPack(msg=''){
   const savedOnly=!!pack&&!pack.profile;
   $('packHint').textContent=pack?
     Object.keys(pack.clips).length+' AI voice clips available, including every reply button. '+(savedOnly?'New sentences use the fallback voice.':'New sentences use the fallback voice unless you enable AI speech.'):
-    'Open a private Two Touch voice file to use AI speech for familiar replies. The file stays on your device.';
-  $('packPlay').hidden=$('packClear').hidden=!pack;
+    'Open a private Two Touch voice file to use AI speech for familiar replies. The board reads the file locally.';
+  $('packPlay').hidden=!pack;
+  $('packClear').hidden=!pack&&!linked;
+  $('packClear').textContent=linked?'Turn off':'Remove';
+  $('packLoad').hidden=linked&&!linkFailed;
   $('packPlay').textContent=talking&&testing==='pack'?'Stop sample':'Play sample';
   $('packLoad').textContent=pack?'Change file':'Load voice';
-  $('saveVoiceRow').hidden=!pack||pack===window.builtInPack;
+  if(linked){
+    $('packHint').textContent=opening?'Opening the voice from your link…':
+      linkFailed?'The private voice could not open. Check the connection and use the complete link. The board still works with the fallback voice.':
+      Object.keys(pack.clips).length+' AI replies are ready. Speech for new sentences starts automatically when you open A–Z or Two buttons. Keep this link private.';
+    if(linkFailed)$('packLoad').textContent='Retry';
+  }
+  $('saveVoiceRow').hidden=linked||!pack||pack===window.builtInPack;
   $('keepPack').checked=packSaved;
   $('liveSpeech').hidden=!pack?.profile||window.location?.protocol==='file:';
   $('packStatus').textContent=msg;
@@ -842,15 +955,18 @@ function removeSavedPack(){
   try{localStorage.removeItem(packStorage);packSaved=false;return true}
   catch{showPack('Could not remove saved voice. Check browser storage.');return false}
 }
-function setupPack(){
+function restoreLocalVoice(){
   try{
     const saved=localStorage.getItem(packStorage);
     if(saved){pack=parsePack(saved);packSaved=true}
   }catch{}
   if(!pack&&window.builtInPack)pack=window.builtInPack;
-  showPack();
-  $('packLoad').onclick=()=>{hush();$('packInput').click()};
+}
+function setupPack(){
+  restoreLocalVoice();showPack();
+  $('packLoad').onclick=()=>{hush();if(linked){if(linkFailed)checkVoiceLink();return}$('packInput').click()};
   $('packInput').onchange=async()=>{
+    if(linked)return;
     const file=$('packInput').files[0];if(!file)return;
     $('packInput').value='';const version=++packVersion;hush();readyAudio();
     $('packStatus').textContent='Checking voice file…';
@@ -869,13 +985,14 @@ function setupPack(){
     }catch{if(version===packVersion)showPack('Could not load that voice. Choose the original Two Touch JSON file.')}
   };
   $('keepPack').onchange=()=>{
-    if(!pack)return;
+    if(!pack||linked)return;
     if(!$('keepPack').checked){if(removeSavedPack())showPack('Voice will clear when this page reloads.');return}
     try{localStorage.setItem(packStorage,JSON.stringify(pack));packSaved=true;showPack('Saved in this browser.')}
     catch{showPack('Storage is full or unavailable. Keep your file for next time.')}
   };
   $('packPlay').onclick=()=>{if(talking&&testing==='pack')hush();else if(pack)read('pack')};
   $('packClear').onclick=()=>{
+    if(linked){exitLink();return}
     if(!removeSavedPack())return;
     packVersion++;hush();stopEngine();const embedded=pack===window.builtInPack;pack=null;
     showPack(embedded?'Voice off until you reopen this personal copy.':'Voice removed from the board.');voiceExplanation();
@@ -890,6 +1007,7 @@ function liveFailed(){
   const job=talking;
   stopEngine('The model could not run here. The saved replies and fallback voice still work.');
   if(job?.live){clearTimeout(spokenTimer);job.live=false;job.regular()}
+  else if(job?.waiting)resumeSpeech();
 }
 function liveTimeout(job){
   clearTimeout(spokenTimer);spokenTimer=setTimeout(()=>{if(talking===job&&job.live)liveFailed()},35000);
@@ -929,6 +1047,7 @@ function liveEvent(w,m){
       clearTimeout(engineTimer);engineReady=true;speechLabel();
       $('startLive').textContent='Turn off new sentences';
       $('engineStatus').textContent='Ready for typed messages until you close or reload the board.';
+      resumeSpeech();
     }else if(m.type==='failed'){liveFailed()}
     else{
       const job=talking;
@@ -940,9 +1059,12 @@ function liveEvent(w,m){
   }catch{liveFailed()}
 }
 $('startLive').onclick=()=>{
-  hush();
+  hush();startOnSpell=false;
   if(engine){stopEngine();return}
-  if(!pack?.profile)return;
+  startEngine();
+};
+function startEngine(){
+  if(engine||!pack?.profile)return;
   try{
     $('engineStatus').textContent='Loading the speech engine…';
     $('startLive').textContent='Cancel';
@@ -950,9 +1072,9 @@ $('startLive').onclick=()=>{
     w.onerror=()=>{if(w===engine)liveFailed()};
     w.onmessage=e=>liveEvent(w,e.data);
     engineTimer=setTimeout(()=>{if(engine===w)liveFailed()},300000);
-    w.postMessage({type:'open'});
+    w.postMessage({type:'open'});speechLabel();
   }catch{liveFailed()}
-};
+}
 function speakLive(txt,job){
   job.live=true;job.id=++liveId;job.chunks=[];liveTimeout(job);
   note('Preparing speech… Tap Stop to cancel.');
@@ -987,7 +1109,7 @@ function setMode(next){
   $('reply').hidden=mode!=='reply';$('phrases').hidden=mode!=='phrases';
   $('spell').hidden=!isSpelling();$('alphabet').hidden=mode!=='abc';$('two').hidden=$('tools').hidden=mode!=='split';
   $('auto').hidden=isSpelling();$('autoSpace').hidden=!isSpelling();
-  display();
+  autoStartSpeech();display();
 }
 function chooseQuick(txt){
   if(block())return;
@@ -1169,6 +1291,9 @@ for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEven
 for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener?.(name,fullHelp);
 reflectWindow();
 fillPhrases(0);setMode('reply');
+window.addEventListener('hashchange',checkVoiceLink);
+window.addEventListener('online',()=>{if(linkFailed)checkVoiceLink()});
+checkVoiceLink();
 </script>
 </body>
 </html>
