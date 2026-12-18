@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f5fc">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Two Touch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Two Touch • Communication board</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#172645;background:#f1f5fc;--ink:#172645;--blue:#304fc7;--line:#c9d3e6;--gap:clamp(10px,1.9vmin,22px);--radius:clamp(16px,2.6vmin,28px);--sub:#485d7d;color-scheme:light}
@@ -78,14 +82,6 @@ footer button{color:#344c77;gap:.55em;min-height:42px;white-space:nowrap}
 #space{background:#dce7ff;color:#2344ac}
 .group{flex-direction:column;gap:clamp(10px,2vh,30px);padding:8px;line-height:1.04;border:2px solid #9ebbef;background:#dae9ff;color:#153e91;box-shadow:0 3px 0 #9ebbef}
 .group+button{background:#ebe3ff;color:#4a318e;border-color:#bfabe9;box-shadow:0 3px 0 #bfabe9}
-.big{font-size:clamp(44px,min(7.3vw,10vh),114px);font-weight:760;letter-spacing:-.035em}
-.single{font-size:clamp(80px,min(16vw,19vh),204px)}
-.letters{display:flex;flex-wrap:wrap;justify-content:center;font-size:clamp(22px,min(3.55vw,5.22vh),65px);max-width:10.16em;row-gap:.24em}
-.letters b{width:1.43em;display:block}
-.letters b.action{font-size:.69em;line-height:1.53;width:auto;padding:0 .3em;background:#ffffffaa;border-radius:.3em;margin:0 .13em}
-.group .few{font-size:clamp(36px,min(6.1vw,8.4vh),99px);max-width:100%}
-.group .few b:not(.action){width:1.25em}.group .few b.action{width:auto;font-size:.55em;align-self:center}
-.group .oneAction{font-size:clamp(32px,min(5vw,7vh),80px)}
 .suggest{height:clamp(48px,7vh,85px);gap:10px;flex:none}
 .suggest button{font-size:clamp(18px,2.1vw,30px);background:#fff;color:#304783;border:1px solid #acbbd6;letter-spacing:-.01em;overflow-wrap:anywhere}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#142642;color:white;font-size:19px;font-weight:600;padding:14px 23px;border-radius:13px;text-align:center;max-width:95vw;width:max-content;pointer-events:none;z-index:3}
@@ -108,7 +104,7 @@ nav button{padding:0 12px;font-size:16px}
 }
 @media(max-width:840px) and (min-width:701px){nav button{padding:0 10px;gap:.28em}nav svg{display:none}.grid button{flex-direction:column}.brand{font-size:20px}#setup{width:40px}}
 @media(orientation:portrait) and (min-width:701px){
-.answer{font-size:11.4vw}.letters{font-size:4vw}.big{font-size:9vw}.three button{font-size:3.1vw}.grid button{font-size:3.3vw}.grid svg{width:1.54em;height:1.54em}
+.answer{font-size:11.4vw}.three button{font-size:3.1vw}.grid button{font-size:3.3vw}.grid svg{width:1.54em;height:1.54em}
 }
 @media(max-width:700px){
 #app{padding-left:12px;padding-right:12px;min-height:582px;--gap:10px;--radius:17px}
@@ -131,14 +127,14 @@ footer button{gap:6px;min-height:44px}
 .tools{height:clamp(66px,9vh,100px);gap:7px}.tools button{flex-direction:column;gap:.2em}
 #alphabet{gap:5px;grid-template-rows:repeat(5,minmax(44px,1fr))}
 #alphabet button{font-size:clamp(25px,7vw,38px)}#alphabet .wide{font-size:clamp(16px,4.4vw,24px);gap:.25em}
-.group{padding:5px}.big{font-size:10vw}.letters{font-size:5.4vw;max-width:7.2em}.group .few{font-size:8.5vw;max-width:4em}
+.group{padding:5px}
 .suggest{gap:6px}.suggest button{font-size:clamp(15px,3.7vw,22px)}
 }
 @media(max-width:380px){.speak{padding:0 9px;min-width:63px}nav button{font-size:14px;padding:0 3px}.helper svg{display:none}.grid button{font-size:16px}.grid svg{width:1.22em;height:1.22em}.three button{font-size:16px}.suggest button{font-size:14px}}
 @media(max-height:650px){
-#app{--gap:8px;padding-top:8px;padding-bottom:5px}.screen{min-height:78px;padding:8px 12px}.speak{min-height:52px}.answer{font-size:min(10vw,12vh)}.grid svg{display:none}.three{height:78px}.tools{height:60px}.group{gap:6px}.letters{font-size:min(3.4vw,4.4vh)}.big{font-size:min(7vw,8vh)}.group .few{font-size:min(6vw,7vh)}footer{min-height:30px}footer button{min-height:34px}
+#app{--gap:8px;padding-top:8px;padding-bottom:5px}.screen{min-height:78px;padding:8px 12px}.speak{min-height:52px}.answer{font-size:min(10vw,12vh)}.grid svg{display:none}.three{height:78px}.tools{height:60px}.group{gap:6px}footer{min-height:30px}footer button{min-height:34px}
 }
-@media(max-height:650px) and (max-width:700px){.letters{font-size:5vw}.big{font-size:9vw}.answer{font-size:13vw}}
+@media(max-height:650px) and (max-width:700px){.answer{font-size:13vw}}
 @media(max-height:520px) and (min-width:701px){
 #app{min-height:365px;--radius:12px;--gap:6px;padding:5px 14px}header nav{padding:2px}nav button,#setup{height:37px}nav button{font-size:15px}.brand{font-size:19px}
 .screen{min-height:50px;padding:4px 10px}.speak{min-height:44px;font-size:21px}.three,.tools{height:44px}.three button,.tools button{flex-direction:row;font-size:18px}
@@ -148,12 +144,12 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 }
 @media(min-width:701px) and (max-height:700px){
  #alphabet{grid-template-rows:repeat(5,minmax(35px,1fr))}
- .letters{font-size:min(3.4vw,4.45vh)}.big{font-size:min(7vw,8vh)}
+ 
  .group{gap:7px}
 }
 @media(min-width:701px) and (max-height:520px){#alphabet{grid-template-rows:repeat(5,minmax(28px,1fr))}}
 @media(max-width:700px) and (max-height:710px){.grid svg{display:none}.screen{min-height:79px}.suggest{height:43px}}
-@media(max-width:700px){.letters b.action{font-size:.78em}.group .few b.action{width:auto;max-width:100%;font-size:.65em}.group{padding:4px}.group .letters{row-gap:.16em}.group .few{max-width:100%}.group .few b:not(.action){width:1.2em}}
+@media(max-width:700px){.group{padding:4px}}
 
 #options{padding-top:0}
 #options .bar{position:sticky;top:0;z-index:1;background:white;padding:15px 0 13px;margin:0;border-bottom:1px solid #dbe1ec}
@@ -180,6 +176,59 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 .credits summary{cursor:pointer;min-height:36px}
 #autoSpace{min-height:44px}
 #autoSpace[aria-checked="true"]{color:#2346b9}
+/* Let the two choices use the entire remaining height, including after rotation. */
+#two{flex:1 1 0;grid-template-rows:minmax(0,1fr)}
+#two .group{min-width:0;min-height:0;overflow:hidden;gap:0;padding:0;position:relative;line-height:1}
+.glyphGrid{display:flex;flex-direction:column;position:absolute;inset:3% 2.5%;pointer-events:none;justify-content:center;align-items:center}
+.letterRow,.commandRow{width:100%;display:flex;align-items:center;justify-content:center}
+.letterRow{flex:1;min-height:0}
+.letterRow b{font-weight:760;display:block;text-align:center}
+.commandRow{gap:.42em;font-weight:700;flex:none}
+.commandRow b{font-weight:inherit;padding:.13em .3em .17em;background:#ffffffc4;border-radius:.33em}
+.headerActions{display:flex;align-items:center;gap:6px}
+#full{background:#e0e9fc;color:#243f8d;white-space:nowrap;padding:0 .74em;min-height:46px;font-size:16px;gap:.44em;border:1px solid #cbd9f5;border-radius:13px}
+#full svg{stroke-width:2.3}
+@media(min-width:701px) and (max-width:1060px){
+ nav button{padding:0 11px;font-size:16px;gap:.35em}
+ .brand{font-size:20px}
+ .headerActions{gap:3px}
+ #setup{width:44px}
+}
+@media(min-width:701px) and (max-width:925px){
+ nav svg{display:none}
+ #full{padding:0 .5em;font-size:15px;gap:.33em}
+}
+@media(min-width:701px) and (max-width:765px){
+ #full span{display:none}
+ #full{width:46px;font-size:19px}
+}
+@media(max-width:700px){#full{font-size:15px;min-height:42px;padding:0 10px}#setup{height:44px}}
+@media(max-width:370px){#full span{display:none}#full{width:46px;font-size:18px}}
+@media(max-height:520px) and (min-width:701px){#full{min-height:37px}}
+@supports (padding:max(1px,2px)){
+ #app{padding-left:max(clamp(10px,3.2vw,52px),env(safe-area-inset-left));padding-right:max(clamp(10px,3.2vw,52px),env(safe-area-inset-right));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ @media(max-height:700px){#app{padding-top:max(6px,env(safe-area-inset-top))}}
+}
+#screenTips ol{padding-left:1.2em;font-size:18px;line-height:1.4}
+#screenTips li+li{margin-top:.5em}
+#screenTips button{width:100%}
+#voicePack{background:#eff4ff;border-radius:16px;padding:14px 16px;margin-top:16px}
+#options #voicePack h3{margin:0;font-size:20px}
+#voicePack p{font-size:16px}
+#voicePack .row{flex-wrap:wrap;gap:9px;margin-top:10px}
+#voicePack .row button{min-width:115px;padding:8px 12px;font-size:17px;background:white}
+#voicePack .row .primary{background:#304fc7}
+#voicePack .switchline{font-size:17px;border:0;padding:10px 0 2px}
+#voicePack .switchline input{height:25px;width:25px}
+#voicePack button:disabled{opacity:.6}
+#packStatus:empty,#engineStatus:empty{display:none}
+#engineStatus,#packStatus{font-weight:600;color:#243f8d}
+#voicePack details{margin:.85em 0 .15em}
+#voicePack summary{font-weight:650;color:#233f98;cursor:pointer;font-size:17px}
+#options .bar{box-shadow:0 -2px 0 white}
+#speak small{display:block;margin-top:3px;font-size:clamp(13px,1.22vw,20px);font-weight:600;letter-spacing:0;line-height:1}
+@media(max-width:700px){#speak:has(small) svg{display:none}}
+@media(min-width:701px) and (max-width:820px){#full[aria-label^="Exit"] span{display:none}#full[aria-label^="Exit"]{width:46px}}
 </style>
 <script defer src="english.js"></script>
 <script defer src="voice.js"></script>
@@ -194,7 +243,10 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 <button data-mode="abc" data-icon="keyboard">A–Z</button>
 <button data-mode="split" data-icon="pair">Two buttons</button>
 </nav>
+<div class="headerActions">
+<button type="button" id="full" aria-label="Full screen"><span>Full screen</span></button>
 <button id="setup" aria-label="Settings and help" data-icon="gear"></button>
+</div>
 </header>
 <section class="screen" aria-label="Message">
 <div class="message"><div id="text" role="status" aria-live="polite" aria-atomic="true" tabindex="0"></div></div>
@@ -235,14 +287,42 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 </footer>
 </main>
 <div id="toast" role="alert" hidden></div>
+<dialog id="screenTips" aria-labelledby="tipsTitle">
+<h2 id="tipsTitle">Open without browser bars</h2>
+<p>This tab can’t enter full screen. On iPad you can open Two Touch as a web app.</p>
+<ol><li>Open this board in Safari and tap <strong>Share</strong>.</li>
+<li>Tap <strong>Add to Home Screen</strong>. Look under <strong>View More</strong> if needed.</li>
+<li>Turn on <strong>Open as Web App</strong> if shown. Tap <strong>Add</strong>.</li>
+<li>Tap <strong>Two Touch</strong> on the Home Screen. Load your personal voice there.</li></ol>
+<button type="button" class="primary" id="tipsDone">Back to board</button>
+</dialog>
 <dialog id="confirm" aria-labelledby="ctitle">
 <h2 id="ctitle">Clear your message?</h2>
 <div class="row"><button id="cancel">Keep it</button><button id="discard" class="primary">Clear</button></div>
 </dialog>
 <dialog id="options" aria-labelledby="otitle">
 <div class="bar"><h2 id="otitle">Settings &amp; help</h2><button class="primary" id="close">Done</button></div>
+<section aria-labelledby="packTitle" id="voicePack">
+<h3 id="packTitle">Personal voice</h3>
+<p id="packHint">Open a private Two Touch voice file to use AI speech for familiar replies. The file stays on your device.</p>
+<input type="file" id="packInput" hidden>
+<div class="row">
+<button class="primary" id="packLoad" type="button">Load voice</button>
+<button id="packPlay" type="button" hidden>Play sample</button>
+<button id="packClear" type="button" hidden>Remove</button>
+</div>
+<p role="status" id="packStatus"></p>
+<label class="switchline" id="saveVoiceRow" hidden><input id="keepPack" type="checkbox"><span>Remember voice in this browser<span class="hint">Only on a device you trust. Anyone using the board here can play the voice.</span></span></label>
+<details id="liveSpeech" hidden>
+<summary>Use for new sentences</summary>
+<p>Optional AI speech runs on this device. This loads a large English model from Hugging Face and a player from jsDelivr. Use Wi-Fi. Your words and voice stay here.</p>
+<p>New speech can take a few seconds and may pronounce words incorrectly. Check the message on screen. Saved replies always play first.</p>
+<div class="row"><button id="startLive" type="button">Enable for this session</button></div>
+<p id="engineStatus" role="status"></p>
+</details>
+</section>
 <section class="voicing" aria-label="Voice controls">
-<label for="voiceChoice">Voice</label>
+<label id="voiceLabel" for="voiceChoice">Voice</label>
 <select id="voiceChoice" aria-describedby="voiceHint"></select>
 <p id="voiceHint"></p>
 <div class="scales">
@@ -272,6 +352,8 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 <label class="switchline"><input id="extra" type="checkbox"><span>Use just two buttons<span class="hint">Add Space, Delete and Speak to the letter groups in Two buttons. A partner can also use the separate controls.</span></span></label>
 <label class="switchline"><input id="predict" type="checkbox" checked><span>Suggest words<span class="hint">Tap a suggestion to complete the word and add a space. Your letters stay unchanged until you choose one.</span></span></label>
 <label class="switchline"><input id="guard" type="checkbox"><span>Ignore repeated taps<span class="hint">Pause for half a second after a selection to reduce accidental touches.</span></span></label>
+<h3>Full screen on iPad</h3>
+<p>Tap Full screen on the board. To open without browser bars every time, use Safari’s Share menu and choose Add to Home Screen. Choose Open as Web App if offered. Load your voice after launching from the new icon.</p>
 <h3>Speaking</h3>
 <p>Tap Speak to read the message. Auto-speak reads a quick reply or phrase when you select it. Spelling always waits for Speak.</p>
 <p>Voice preferences are saved on this device when possible. The board does not save or send your messages. If you can’t hear the voice, check your volume and try Calm.</p>
@@ -280,6 +362,8 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 <p>In Two buttons, choose the group containing the letter until the letter appears. Back reverses one choice. Delete removes a typed character. A keyboard’s left and right keys also select groups.</p>
 <p>The two spelling boards share a draft. Auto-space works on this device and remembers your setting. Check the spacing before speaking. Switch to quick replies and back without losing it. Reloading clears the draft.</p>
 <p><strong>This board doesn’t contact staff.</strong> For urgent help, alert the nurse immediately.</p>
+<details class="credits"><summary>About personal speech</summary>
+<p>Personal voices are AI-generated. Only use a profile with the speaker’s permission. Personal speech uses Kyutai Pocket TTS (CC BY 4.0), with English ONNX models and an adapted pocket-tts-js player by vlapky (MIT). Source and license details are in speech.js.</p></details>
 <details class="credits"><summary>English word list credits</summary>
 <p>Adapted from SCOWL, copyright 2000–2011 Kevin Atkinson. UKACD copyright © J Ross Beresford 1993–1999. All rights reserved. WordNet 1.6 copyright 1997 Princeton University. Ispell copyright 1993 Geoff Kuenning. Full notices are included in the word list.</p></details>
 </dialog>
@@ -287,6 +371,8 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 "use strict";
 const $=id=>document.getElementById(id);
 const shapes={
+expand:'<path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/>',
+contract:'<path d="M4 8h4V4m8 0v4h4M8 20v-4H4m16 0h-4v4"/>',
 talk:'<path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5.5 3v-5A3 3 0 0 1 3 14V7a3 3 0 0 1 3-3Z"/><path stroke-width="2.65" d="M8 11h.01M12 11h.01M16 11h.01"/>',
 grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
 pair:'<rect x="2" y="4" width="8" height="16" rx="2"/><rect x="14" y="4" width="8" height="16" rx="2"/>',
@@ -511,6 +597,11 @@ function rankVoice(v){
 function selectedVoice(){return voices.find(v=>voiceId(v)===prefs.voice)}
 function voiceExplanation(){
   const v=selectedVoice(),auto=voices[0];
+  if(pack){
+    $('voiceHint').textContent=(v?v.name:'Calm')+' reads messages outside the voice file when personal speech is off. Pitch and speed apply to the fallback voice.';
+    $('previewVoice').textContent='Test fallback';return;
+  }
+  $('previewVoice').textContent='Play sample';
   $('voiceHint').textContent=v
     ?'This device voice will read both quick replies and typed messages.'
     :'Calm is a synthetic voice for quick replies and familiar words. '+(auto?'Other sentences use '+auto.name+' on this device.':'Without a local English voice, new words are spelled aloud.');
@@ -532,13 +623,21 @@ function showControls(){
   }
 }
 function speechLabel(){
-  $('speak').innerHTML=talking&&!testing?icon('mute')+'Stop':icon('speaker')+'Speak';
+  const line=message().trim();
+  const individual=!isSpelling()&&recordings.has(line.toUpperCase());
+  const personal=pack&&!individual&&(pack.clips[normalized(line)]||(engineReady&&isSpelling()&&line.length>1));
+  const kind=individual?'Recording':personal?'AI voice':'Fallback';
+  const extra=pack&&line?'<small aria-hidden="true">'+kind+'</small>':'';
+  $('speak').innerHTML=talking&&!testing?icon('mute')+'Stop':icon('speaker')+'<span>Speak'+extra+'</span>';
+  $('speak').title=pack&&line?kind:'';
   $('speak').disabled=!message().trim();
-  $('previewVoice').textContent=talking&&testing===true?'Stop sample':'Play sample';
+  $('previewVoice').textContent=talking&&testing===true?'Stop sample':pack?'Test fallback':'Play sample';
+  $('packPlay').textContent=talking&&testing==='pack'?'Stop sample':'Play sample';
   $('recPlay').textContent=talking&&testing==='clip'?'Stop':'Play';
 }
 function hush(){
   if(!talking)return;
+  if(talking.live){engine?.postMessage({type:'stop'});if($('toast').textContent.startsWith('Preparing speech'))$('toast').hidden=true}
   talking=null;testing=false;clearTimeout(spokenTimer);
   try{if(activeSource){activeSource.stop();activeSource=null}}catch{}
   try{window.speechSynthesis.cancel()}catch{}
@@ -619,13 +718,16 @@ function read(sample=false){
   $('voiceStatus').textContent='';
   const key=txt.toUpperCase();
   if(sample==='clip'||(!sample&&!isSpelling()))job.clip=recordings.get(key);
+  if(!job.clip&&(!sample||sample==='pack')&&pack)job.clip=pack.clips[normalized(txt)];
   const known=w=>Object.prototype.hasOwnProperty.call(window.wordAudio||{},w);
   // A typed phrase can match a built-in clip even without punctuation.
   const clipKey=known(key)?key:(!sample&&isSpelling()&&Object.keys(window.wordAudio||{}).find(k=>k.replace(/[’'?]/g,'')===key));
   const local=selectedVoice(),hasClip=clipKey||key.split(/ +/).every(known);
   const voice=local||voices[0];
   const backup=()=>{if(talking!==job||job.fallback)return;job.fallback=true;clearTimeout(spokenTimer);recorded(clipKey||txt,job)};
-  if(job.clip||(!local&&hasClip)){backup();return}
+  if(job.clip){backup();return}
+  job.regular=()=>{
+  if(!local&&hasClip){backup();return}
   try{
     const synth=window.speechSynthesis;
     if(!voice||!synth||!window.SpeechSynthesisUtterance){backup();return}
@@ -638,6 +740,9 @@ function read(sample=false){
     spokenTimer=setTimeout(()=>{if(talking===job){backup();synth.cancel()}},4700);
     synth.speak(say);
   }catch{backup()}
+  };
+  if(!sample&&engineReady&&isSpelling()&&txt.length>1&&ctx)speakLive(txt,job);
+  else job.regular();
 }
 // Personal recordings are optional. Nothing leaves the page.
 const recordings=new Map(),kept=new Set(),clipKeys=['Yes','No','Not sure','Wait','Something else',...phrases.flat().map(a=>a[0])];
@@ -692,7 +797,169 @@ function setupRecordings(){
   $('recPlay').onclick=()=>{if(talking&&testing==='clip')hush();else if(recordings.has(currentKey()))read('clip')};
   $('recRemove').onclick=()=>{hush();changeId++;const key=currentKey();if(!forgetClip(key))return;recordings.delete(key);showRecording()};
 }
-setupRecordings();
+// A pack contains pre-rendered MP3s and an optional private voice profile.
+// Only an explicit opt-in saves the file. Never store drafts or synthesized sentences.
+const packStorage='two-touch-pack-v1';
+let pack=null,packSaved=false,packVersion=0;
+const normalized=s=>s.toUpperCase().replace(/[’'?.!]/g,'').replace(/\s+/g,' ').trim();
+const bytesOf=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function parsePack(raw){
+  if(typeof raw!=='string'||raw.length>3800000)throw Error('size');
+  const f=JSON.parse(raw);
+  if(f?.format!=='two-touch-en-v1'||!f.clips||typeof f.clips!=='object')throw Error('file');
+  const clips=Object.create(null),entries=Object.entries(f.clips);
+  if(entries.length>350||entries.length<clipKeys.length)throw Error('count');
+  for(const [name,b64] of entries){
+    if(!/^[A-Z ]{1,100}$/.test(name)||name!==normalized(name)||typeof b64!=='string'||
+        b64.length<320||b64.length>100000||b64.length%4||!/^SUQz[A-Za-z0-9+/]+=*$/.test(b64))throw Error('clip');
+    clips[name]=b64;
+  }
+  if(!clipKeys.every(key=>clips[normalized(key)]))throw Error('missing reply');
+  if(f.profile){
+    if(typeof f.profile!=='string'||f.profile.length>880000||!/^([a-zA-Z0-9+/]+)={0,2}$/.test(f.profile))throw Error('profile');
+    const data=bytesOf(f.profile);
+    if(!data.length||data.length%4096||!new Float32Array(data.buffer).every(x=>Number.isFinite(x)&&Math.abs(x)<1000))throw Error('invalid profile');
+  }
+  return {format:f.format,clips,profile:f.profile||''};
+}
+function showPack(msg=''){
+  const savedOnly=!!pack&&!pack.profile;
+  $('packHint').textContent=pack?
+    Object.keys(pack.clips).length+' AI voice clips available, including every reply button. '+(savedOnly?'New sentences use the fallback voice.':'New sentences use the fallback voice unless you enable AI speech.'):
+    'Open a private Two Touch voice file to use AI speech for familiar replies. The file stays on your device.';
+  $('packPlay').hidden=$('packClear').hidden=!pack;
+  $('packPlay').textContent=talking&&testing==='pack'?'Stop sample':'Play sample';
+  $('packLoad').textContent=pack?'Change file':'Load voice';
+  $('saveVoiceRow').hidden=!pack||pack===window.builtInPack;
+  $('keepPack').checked=packSaved;
+  $('liveSpeech').hidden=!pack?.profile||window.location?.protocol==='file:';
+  $('packStatus').textContent=msg;
+  $('voiceLabel').textContent=pack?'Fallback voice':'Voice';
+  speechLabel();
+}
+function removeSavedPack(){
+  if(!packSaved)return true;
+  try{localStorage.removeItem(packStorage);packSaved=false;return true}
+  catch{showPack('Could not remove saved voice. Check browser storage.');return false}
+}
+function setupPack(){
+  try{
+    const saved=localStorage.getItem(packStorage);
+    if(saved){pack=parsePack(saved);packSaved=true}
+  }catch{}
+  if(!pack&&window.builtInPack)pack=window.builtInPack;
+  showPack();
+  $('packLoad').onclick=()=>{hush();$('packInput').click()};
+  $('packInput').onchange=async()=>{
+    const file=$('packInput').files[0];if(!file)return;
+    $('packInput').value='';const version=++packVersion;hush();readyAudio();
+    $('packStatus').textContent='Checking voice file…';
+    try{
+      if(file.size>3800000||!file.size)throw Error('size');
+      const next=parsePack(await file.text());
+      if(!ctx)throw Error('audio');
+      for(const clip of Object.values(next.clips)){
+        if(version!==packVersion)return;
+        const buf=await new Promise((ok,fail)=>ctx.decodeAudioData(bytesOf(clip).buffer,ok,fail));
+        if(!(buf.duration>.1&&buf.duration<10))throw Error('duration');
+      }
+      if(version!==packVersion||!removeSavedPack())return;
+      hush();stopEngine();pack=next;
+      showPack('Voice ready. Play a sample to check it.');voiceExplanation();
+    }catch{if(version===packVersion)showPack('Could not load that voice. Choose the original Two Touch JSON file.')}
+  };
+  $('keepPack').onchange=()=>{
+    if(!pack)return;
+    if(!$('keepPack').checked){if(removeSavedPack())showPack('Voice will clear when this page reloads.');return}
+    try{localStorage.setItem(packStorage,JSON.stringify(pack));packSaved=true;showPack('Saved in this browser.')}
+    catch{showPack('Storage is full or unavailable. Keep your file for next time.')}
+  };
+  $('packPlay').onclick=()=>{if(talking&&testing==='pack')hush();else if(pack)read('pack')};
+  $('packClear').onclick=()=>{
+    if(!removeSavedPack())return;
+    packVersion++;hush();stopEngine();const embedded=pack===window.builtInPack;pack=null;
+    showPack(embedded?'Voice off until you reopen this personal copy.':'Voice removed from the board.');voiceExplanation();
+  };
+}
+let engine=null,engineReady=false,engineTimer,liveId=0;
+function stopEngine(reason=''){
+  clearTimeout(engineTimer);engine?.terminate();engine=null;engineReady=false;
+  $('startLive').textContent='Enable for this session';$('engineStatus').textContent=reason;speechLabel();
+}
+function liveFailed(){
+  const job=talking;
+  stopEngine('The model could not run here. The saved replies and fallback voice still work.');
+  if(job?.live){clearTimeout(spokenTimer);job.live=false;job.regular()}
+}
+function liveTimeout(job){
+  clearTimeout(spokenTimer);spokenTimer=setTimeout(()=>{if(talking===job&&job.live)liveFailed()},35000);
+}
+function playGenerated(job){
+  const chunks=job.chunks,count=chunks.reduce((a,c)=>a+c.length,0);
+  if(!count||!ctx)throw Error('no sound');
+  const b=ctx.createBuffer(1,count,24000),pcm=b.getChannelData(0);
+  let offset=0,max=0;
+  for(const chunk of chunks){pcm.set(chunk,offset);offset+=chunk.length}
+  for(const x of pcm)max=Math.max(max,Math.abs(x));
+  if(!(max>.01&&Number.isFinite(max)))throw Error('invalid sound');
+  const gain=Math.min(4,.92/max);
+  for(let i=0;i<count;i++)pcm[i]*=gain;
+  const src=ctx.createBufferSource();activeSource=src;src.buffer=b;
+  src.connect(ctx.destination);
+  src.onended=()=>{
+    if(activeSource===src)activeSource=null;
+    src.disconnect();
+    if(talking===job){talking=null;testing=false;speechLabel()}
+  };
+  src.start();clearTimeout(spokenTimer);job.live=false;job.chunks=null;
+  if($('toast').textContent.startsWith('Preparing speech'))$('toast').hidden=true;
+}
+function liveEvent(w,m){
+  if(engine!==w)return;
+  try{
+    if(m.type==='progress'||m.type==='status'){
+      const stats={tokenizer:1,text_conditioner:2,flow_lm_main:3,flow_lm_flow:4,mimi_decoder:5};
+      $('engineStatus').textContent=stats[m.label]?
+        'Loading part '+stats[m.label]+' of 5 · '+Math.ceil(m.loaded/1000000)+' MB':'Opening the speech engine…';
+    }else if(m.type==='loaded'){
+      $('engineStatus').textContent='Preparing the personal voice…';
+      const data=new Float32Array(bytesOf(pack.profile).buffer);
+      w.postMessage({type:'profile',data},[data.buffer]);
+    }else if(m.type==='prepared'){
+      clearTimeout(engineTimer);engineReady=true;speechLabel();
+      $('startLive').textContent='Turn off new sentences';
+      $('engineStatus').textContent='Ready for typed messages until you close or reload the board.';
+    }else if(m.type==='failed'){liveFailed()}
+    else{
+      const job=talking;
+      if(!job?.live||job.id!==m.job)return;
+      if(m.type==='chunk'){job.chunks.push(m.audio);liveTimeout(job)}
+      if(m.type==='done')playGenerated(job);
+      if(m.type==='busy'){clearTimeout(spokenTimer);job.live=false;job.regular()}
+    }
+  }catch{liveFailed()}
+}
+$('startLive').onclick=()=>{
+  hush();
+  if(engine){stopEngine();return}
+  if(!pack?.profile)return;
+  try{
+    $('engineStatus').textContent='Loading the speech engine…';
+    $('startLive').textContent='Cancel';
+    const w=new Worker('speech.js',{type:'module'});engine=w;
+    w.onerror=()=>{if(w===engine)liveFailed()};
+    w.onmessage=e=>liveEvent(w,e.data);
+    engineTimer=setTimeout(()=>{if(engine===w)liveFailed()},300000);
+    w.postMessage({type:'open'});
+  }catch{liveFailed()}
+};
+function speakLive(txt,job){
+  job.live=true;job.id=++liveId;job.chunks=[];liveTimeout(job);
+  note('Preparing speech… Tap Stop to cancel.');
+  try{engine.postMessage({type:'say',job:job.id,text:txt.toLowerCase().replace(/\bi\b/g,'I')})}
+  catch{liveFailed()}
+}
+setupPack();setupRecordings();
 loadPrefs();showControls();listVoices();
 try{window.speechSynthesis?.addEventListener('voiceschanged',listVoices)}catch{}
 $('voiceChoice').onchange=()=>{hush();prefs.voice=$('voiceChoice').value;savePrefs();voiceExplanation()};
@@ -742,18 +1009,65 @@ function fillPhrases(index){
 function rootGroups(){
  return $('extra').checked?[[...abc.slice(0,13),'Space','Delete'],[...abc.slice(13),'Speak']]:[abc.slice(0,13),abc.slice(13)]
 }
-function drawGroup(b,items){
-  b.replaceChildren();b.setAttribute('aria-label',items.join(', '));
-  const letters=items.filter(l=>l.length===1);
-  if(items.length===1||letters.length>4){
-    const t=document.createElement('span');t.className='big'+(items.length===1?(items[0].length===1?' single':' oneAction'):'');
-    t.textContent=items.length===1?items[0]:letters[0]+'–'+letters[letters.length-1];b.append(t);
-    if(items.length===1)return;
+// Repack the alphabet inside the actual button instead of scaling against the browser window.
+function gridPlan(n,w,h){
+  let best={size:0,rows:1,cols:n};
+  for(let rows=1;rows<=n;rows++){
+    const cols=Math.ceil(n/rows);
+    if(rows>1&&Math.ceil(n/(rows-1))===cols)continue;
+    const size=Math.min(w/(cols*1.13),h/(rows*1.10),n===1?286:196);
+    if(size>best.size)best={rows,cols,size};
   }
-  const s=document.createElement('span');s.className='letters'+(items.length<=4?' few':'');
-  for(const item of items){let l=document.createElement('b');l.textContent=item;if(item.length>1)l.className='action';s.append(l)}
-  b.append(s);
+  return best;
 }
+function drawGroup(b,items){
+  b.setAttribute('aria-label',items.join(', '));
+  const letters=items.filter(l=>l.length===1),actions=items.filter(l=>l.length>1);
+  const w=Math.max(1,(b.clientWidth||320)*.95),h=Math.max(1,(b.clientHeight||300)*.94);
+  const layoutKey=[items.join('|'),w,h].join(',');
+  if(b.dataset.layout===layoutKey)return;
+  b.dataset.layout=layoutKey;
+  const sheet=document.createElement('span');sheet.className='glyphGrid';sheet.setAttribute('aria-hidden','true');
+  const vertical=actions.length>1&&!letters.length&&h>w*.55;
+  const lines=actions.length&&vertical?actions.length:1;
+  const actionSize=actions.length?Math.min(w/(lines>1||actions.length===1?4.14:8.45),
+    letters.length?Math.min(40,h*.145):h/(1.6*lines),90):0;
+  if(letters.length){
+    const {size,rows,cols}=gridPlan(letters.length,w,h-actionSize*1.60);
+    let k=0;
+    for(let r=0;r<rows;r++){
+      const row=document.createElement('span');row.className='letterRow';
+      row.style.fontSize=Math.floor(size)+'px';
+      const count=Math.ceil((letters.length-k)/(rows-r));
+      for(let j=0;j<count;j++){
+        const letter=document.createElement('b');letter.textContent=letters[k++];
+        letter.style.width=(100/cols)+'%';row.append(letter);
+      }
+      sheet.append(row);
+    }
+  }
+  if(actions.length){
+    for(let i=0;i<lines;i++){
+      const row=document.createElement('span');row.className='commandRow';
+      row.style.fontSize=Math.floor(actionSize)+'px';row.style.height='1.55em';
+      for(const cmd of lines>1?[actions[i]]:actions){
+        const tag=document.createElement('b');tag.textContent=cmd;row.append(tag);
+      }
+      sheet.append(row);
+    }
+  }
+  b.replaceChildren(sheet);
+}
+function fitGroups(){
+  if(mode==='split'&&choices?.length===2){
+    drawGroup($('left'),choices[0]);drawGroup($('right'),choices[1]);
+  }
+}
+if(typeof ResizeObserver==='function'){
+  const sizing=new ResizeObserver(fitGroups);
+  sizing.observe($('left'));sizing.observe($('right'));
+}
+window.addEventListener('resize',fitGroups);
 function updateSpell(){
   const allowed=draft.length>0;
   $('del').disabled=$('keydel').disabled=!allowed;
@@ -813,13 +1127,47 @@ $('discard').onclick=()=>{$('confirm').close();edit('')};
 $('setup').onclick=()=>{hush();listVoices();$('voiceStatus').textContent='';$('options').showModal();$('options').scrollTop=0};$('close').onclick=()=>$('options').close();
 $('extra').onchange=()=>{trail=[];display()};$('predict').onchange=display;
 window.addEventListener('keydown',e=>{
- if(!isSpelling()||e.repeat||e.altKey||e.metaKey||e.ctrlKey||$('confirm').open||$('options').open)return;
+ if(!isSpelling()||e.repeat||e.altKey||e.metaKey||e.ctrlKey||$('confirm').open||$('options').open||$('screenTips').open)return;
  if(mode==='split'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pick(e.key==='ArrowLeft'?0:1)}
  else if(e.key==='Backspace'){e.preventDefault();if(trail.length)goBack();else action('Delete')}
  else if(e.key==='Escape'){goBack()}
  else if(/^[a-z]$/i.test(e.key)){e.preventDefault();action(e.key.toUpperCase())}
  else if(e.key===' '&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();action('Space')}
 });
+const fullButton=$('full'),rootElement=document.documentElement;
+function inFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitIsFullScreen)}
+function reflectWindow(){
+  const active=inFull(),label=active?'Exit full screen':'Full screen';
+  fullButton.hidden=!active&&(window.navigator?.standalone===true||
+      !!window.matchMedia?.('(display-mode: standalone)').matches||!!window.matchMedia?.('(display-mode: fullscreen)').matches);
+  fullButton.setAttribute('aria-label',label);fullButton.title=label;
+  fullButton.innerHTML=icon(active?'contract':'expand')+'<span>'+label+'</span>';
+  fitGroups();
+}
+function fullHelp(){
+  if(!inFull()&&!$('screenTips').open)$('screenTips').showModal();
+}
+fullButton.onclick=async()=>{
+  const leaving=inFull();
+  try{
+    if(leaving){
+      await (document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen).call(document);
+    }else if(rootElement.requestFullscreen){
+      await rootElement.requestFullscreen({navigationUI:'hide'});
+    }else if(rootElement.webkitRequestFullscreen||rootElement.webkitRequestFullScreen){
+      (rootElement.webkitRequestFullscreen||rootElement.webkitRequestFullScreen).call(rootElement);
+      setTimeout(()=>{if(!inFull())fullHelp()},1400);
+    }else fullHelp();
+  }catch{
+    if(leaving)note('Use the browser’s exit control or press Esc.');
+    else fullHelp();
+  }
+  reflectWindow();
+};
+$('tipsDone').onclick=()=>$('screenTips').close();
+for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener?.(name,reflectWindow);
+for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener?.(name,fullHelp);
+reflectWindow();
 fillPhrases(0);setMode('reply');
 </script>
 </body>
