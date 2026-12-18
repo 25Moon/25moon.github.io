@@ -1,19 +1,649 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Two Touch | Communication board</title>
-  <link rel="canonical" href="https://two-touch-words-7m42.velvetygrebe65.chatgpt.site/">
-  <meta http-equiv="refresh" content="0; url=https://two-touch-words-7m42.velvetygrebe65.chatgpt.site/">
-  <style>
-    body { margin: 0; display: grid; min-height: 100vh; place-items: center; background: #f1f5fc; font: 600 1.4rem system-ui, sans-serif; }
-    a { padding: 1.25rem 1.75rem; border-radius: 1rem; background: #304fc7; color: white; text-align: center; }
-  </style>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1f5fc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Two Touch • Communication board</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#172645;background:#f1f5fc;--ink:#172645;--blue:#304fc7;--line:#c9d3e6;--gap:clamp(10px,1.9vmin,22px);--radius:clamp(16px,2.6vmin,28px);--sub:#485d7d;color-scheme:light}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+button,input{font:inherit}
+button{color:inherit;padding:0;background:white;border:0;cursor:pointer;font-weight:650;border-radius:16px;display:flex;gap:.5em;align-items:center;justify-content:center;line-height:1.14;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,#text:focus-visible{outline:4px solid #b66500;outline-offset:2px}
+button:active:not(:disabled){filter:brightness(.91);transform:scale(.988)}
+svg{width:1.24em;height:1.24em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+[hidden]{display:none!important}
+#app{height:100vh;height:100dvh;min-height:520px;width:100%;max-width:1600px;margin:auto;display:flex;flex-direction:column;gap:var(--gap);padding:clamp(12px,2.5vh,26px) clamp(16px,3.2vw,62px) 9px;padding-top:max(env(safe-area-inset-top),clamp(10px,2.5vh,26px));padding-bottom:max(env(safe-area-inset-bottom),8px)}
+header,.brand,nav,footer,.screen,.speak,.tools,.helper,.toggle,.switchline,.bar,.phead,.row{display:flex;align-items:center}
+header{justify-content:space-between;gap:1vw;flex:none}
+.brand{gap:.4em;font-size:clamp(22px,2.15vw,32px);font-weight:760;letter-spacing:-.045em;white-space:nowrap}
+.brand svg{width:1.52em;height:1.52em;fill:var(--blue);stroke:none}
+nav{padding:5px;background:#e1e8f6;border-radius:17px;gap:4px}
+nav button,#setup,footer button{background:transparent}
+nav button{height:clamp(45px,6.35vh,62px);padding:0 clamp(10px,1.75vw,34px);font-size:clamp(17px,1.64vw,25px);letter-spacing:-.018em;color:#435777;white-space:nowrap;border-radius:13px}
+nav button[aria-pressed=true]{background:white;color:#2344b5;box-shadow:0 2px 5px #253f741c,0 0 0 1px #2839640a}
+#setup{width:50px;height:50px;font-size:23px;color:#394f72}
+.screen,.box{border:1.5px solid var(--line);background:white;box-shadow:0 3px 0 #1f34570d;border-radius:var(--radius)}
+.screen{gap:clamp(8px,1.25vw,20px);padding:clamp(10px,2vmin,22px);padding-left:clamp(16px,2.2vw,36px);min-height:clamp(96px,16vh,189px);flex:none}
+.message{flex:1;min-width:0}
+#text{font-size:clamp(32px,min(5.2vw,7vh),80px);font-weight:700;letter-spacing:-.03em;line-height:1.16;max-height:2.35em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#text.long{font-size:clamp(26px,3.55vw,50px)}
+#text.verylong{font-size:clamp(24px,3.1vw,38px)}
+#text.placeholder{font-size:clamp(24px,min(3.5vw,5.1vh),52px);color:#5b6e8c;font-weight:520;letter-spacing:-.025em}
+#text.typing:after{content:'';display:inline-block;vertical-align:-.11em;width:.065em;height:1em;margin-left:.03em;background:var(--blue)}
+#clear{font-size:clamp(16px,1.65vw,24px);gap:.35em;min-height:58px;min-width:50px;background:transparent;color:var(--sub)}
+#clear:disabled{display:none}
+.speak{font-size:clamp(23px,2.6vw,38px);background:var(--blue);color:white;padding:0 clamp(20px,3vw,50px);align-self:stretch;min-height:60px;border-radius:calc(var(--radius) * .73);letter-spacing:-.02em}
+.speak:disabled{background:#dfe8fc;color:#415e9e}
+.page{flex:auto;min-height:0;display:flex;flex-direction:column;gap:var(--gap)}
+.split,.three,.grid,.tools,.suggest{display:grid;gap:var(--gap)}
+.split{flex:auto;grid-template-columns:repeat(2,minmax(0,1fr));min-height:0}
+.three,.grid,.suggest{grid-template-columns:repeat(3,minmax(0,1fr))}
+.three{height:clamp(84px,16vh,190px);flex:none}
+.answer{flex-direction:column;gap:clamp(12px,3vh,36px);border:2px solid var(--edge);border-radius:calc(var(--radius) * 1.2);background:var(--shade);color:var(--dark);box-shadow:0 4px 0 var(--edge);font-size:clamp(68px,min(11vw,13vh),160px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.yes{--shade:#cff4e6;--edge:#87d6bd;--dark:#06563f;--badge:#057557}
+.no{--shade:#ffe0df;--edge:#f2afaf;--dark:#922837;--badge:#c13d4a}
+.sign{display:grid;place-items:center;border-radius:100%;color:white;background:var(--badge);height:1.05em;width:1.05em}
+.sign svg{width:.7em;height:.7em;stroke-width:3.25}
+.three button{font-size:clamp(21px,2.62vw,42px);letter-spacing:-.025em;padding:.16em .35em;gap:.45em}
+.three svg,.grid svg{color:var(--symbol,#3450b4);stroke-width:1.9}
+.three svg{width:1.4em;height:1.4em}
+.chosen{box-shadow:inset 0 0 0 4px var(--badge,#3755c7)}
+footer{flex:none;min-height:40px;justify-content:space-between;gap:9px;color:var(--sub);font-size:clamp(15px,1.38vw,21px);font-weight:500}
+.helper{gap:.5em}
+footer button{color:#344c77;gap:.55em;min-height:42px;white-space:nowrap}
+.track{display:flex;align-items:center;width:2.55em;height:1.45em;padding:.17em;background:#71819c;border-radius:2em}
+.track:before{content:"";width:1.11em;height:1.11em;border-radius:50%;background:white;box-shadow:0 1px 3px #22334b44}
+[aria-checked=true] .track{background:var(--blue);justify-content:flex-end}
+#phrases .phead{justify-content:space-between;gap:10px;height:clamp(48px,7vh,78px)}
+.phead button{flex:1;background:#e2e9f9;color:#394f79;height:100%;font-size:clamp(19px,2.1vw,30px);border-radius:14px}
+.phead button[aria-pressed=true]{background:#2747b6;color:white}
+.grid{flex:1;grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vmin,18px)}
+.grid button{font-size:clamp(20px,min(2.46vw,3.85vh),40px);padding:.2em .43em;letter-spacing:-.025em;line-height:1.06}
+.grid .urgent{background:#ffede6;color:#802e1b;border-color:#f1b59c;--symbol:#ac3e20}
+#alphabet{display:grid;flex:auto;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(5,minmax(55px,1fr));gap:clamp(6px,1.34vmin,18px)}
+#alphabet button{font-size:clamp(30px,min(5vw,6.4vh),68px);border-radius:clamp(11px,1.8vh,22px)}
+#alphabet .alt{background:#f6f9ff;border-color:#b9cae6}
+#alphabet .wide{font-size:clamp(22px,2.45vw,39px);grid-column:span 2;color:#2446ab;background:#dce7ff}
+.tools{align-items:stretch;height:clamp(66px,11vh,136px);grid-template-columns:1fr 1.22fr 1fr;flex:none}
+.tools button{font-size:clamp(21px,2.5vw,38px);letter-spacing:-.02em}
+.tools button:disabled{background:#edf1f9;color:#677898}
+#space{background:#dce7ff;color:#2344ac}
+.group{flex-direction:column;gap:clamp(10px,2vh,30px);padding:8px;line-height:1.04;border:2px solid #9ebbef;background:#dae9ff;color:#153e91;box-shadow:0 3px 0 #9ebbef}
+.group+button{background:#ebe3ff;color:#4a318e;border-color:#bfabe9;box-shadow:0 3px 0 #bfabe9}
+.big{font-size:clamp(44px,min(7.3vw,10vh),114px);font-weight:760;letter-spacing:-.035em}
+.single{font-size:clamp(80px,min(16vw,19vh),204px)}
+.letters{display:flex;flex-wrap:wrap;justify-content:center;font-size:clamp(22px,min(3.55vw,5.22vh),65px);max-width:10.16em;row-gap:.24em}
+.letters b{width:1.43em;display:block}
+.letters b.action{font-size:.69em;line-height:1.53;width:auto;padding:0 .3em;background:#ffffffaa;border-radius:.3em;margin:0 .13em}
+.group .few{font-size:clamp(36px,min(6.1vw,8.4vh),99px);max-width:100%}
+.group .few b:not(.action){width:1.25em}.group .few b.action{width:auto;font-size:.55em;align-self:center}
+.group .oneAction{font-size:clamp(32px,min(5vw,7vh),80px)}
+.suggest{height:clamp(48px,7vh,85px);gap:10px;flex:none}
+.suggest button{font-size:clamp(18px,2.1vw,30px);background:#fff;color:#304783;border:1px solid #acbbd6;letter-spacing:-.01em;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#142642;color:white;font-size:19px;font-weight:600;padding:14px 23px;border-radius:13px;text-align:center;max-width:95vw;width:max-content;pointer-events:none;z-index:3}
+dialog{width:min(570px,94vw);padding:clamp(18px,3vw,32px);border:0;border-radius:24px;color:var(--ink);box-shadow:0 12px 60px #03133b33;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#13284888}
+.bar{justify-content:space-between;gap:12px;margin-bottom:14px}
+h2{font-size:28px;letter-spacing:-.035em}
+dialog p{font-size:17px;color:#425575;line-height:1.42;margin:.55em 0}
+dialog button{min-height:50px;padding:10px 18px;font-size:19px;color:#1d3a90;background:#e7edff}
+dialog .primary{background:#304fc7;color:white}
+.row{margin-top:20px;gap:14px}.row button{flex:1}
+.switchline{gap:12px;border-bottom:1px solid #dbe1ec;padding:15px 0;font-weight:650;line-height:1.3;cursor:pointer;font-size:19px}
+.switchline input{width:29px;height:29px;accent-color:var(--blue);flex:none}
+.small{font-size:16px}.hint{font-size:16px;line-height:1.3;font-weight:450;color:#4b5a76;display:block;margin-top:4px}
+#options h3{font-size:20px;margin:18px 0 0}
+@media(max-width:970px){
+nav button{padding:0 12px;font-size:16px}
+.three button{flex-direction:column;gap:.3em}
+.brand{font-size:21px}
+}
+@media(max-width:840px) and (min-width:701px){nav button{padding:0 10px;gap:.28em}nav svg{display:none}.grid button{flex-direction:column}.brand{font-size:20px}#setup{width:40px}}
+@media(orientation:portrait) and (min-width:701px){
+.answer{font-size:11.4vw}.letters{font-size:4vw}.big{font-size:9vw}.three button{font-size:3.1vw}.grid button{font-size:3.3vw}.grid svg{width:1.54em;height:1.54em}
+}
+@media(max-width:700px){
+#app{padding-left:12px;padding-right:12px;min-height:582px;--gap:10px;--radius:17px}
+header{flex-wrap:wrap;row-gap:8px}.brand{font-size:22px}.brand svg{width:32px;height:32px}#setup{height:39px;width:44px;font-size:21px}
+nav{order:3;flex:0 0 100%;padding:4px;gap:1px;border-radius:14px}
+nav button{flex:auto;padding:0 5px;font-size:clamp(14px,3.57vw,19px);letter-spacing:-.03em;height:48px}
+nav svg{display:none}
+.screen{min-height:clamp(80px,13.5vh,140px);padding:9px 9px 9px 13px;gap:5px}
+#text{font-size:clamp(27px,7.8vw,44px)}#text.placeholder{font-size:clamp(21px,5.6vw,31px)}#text.long{font-size:24px}#text.verylong{font-size:21px}
+#clear{min-width:38px;font-size:19px}#clear span{display:none}
+.speak{padding:0 14px;font-size:clamp(17px,4.6vw,25px);gap:5px;flex-direction:column;min-width:74px}.speak svg{width:1.55em;height:1.55em}
+.answer{font-size:clamp(49px,14.3vw,93px)}
+.sign{height:1.25em;width:1.25em}.three{height:clamp(91px,15.4vh,154px);gap:7px}
+.three button,.tools button{font-size:clamp(17px,4.48vw,24px);letter-spacing:-.02em;line-height:1.08}.three svg{width:1.65em;height:1.65em}
+footer{gap:12px;font-size:14px;min-height:40px}.helper{max-width:54%;font-size:14px;line-height:1.18;gap:.35em}
+footer button{gap:6px;min-height:44px}
+#phrases .phead{height:46px}.phead button{font-size:17px}
+.grid{gap:7px}.grid button{flex-direction:column;gap:.3em;font-size:clamp(16px,4.55vw,24px);border-radius:14px;padding:.15em .24em}
+.grid svg{width:1.42em;height:1.42em}
+.tools{height:clamp(66px,9vh,100px);gap:7px}.tools button{flex-direction:column;gap:.2em}
+#alphabet{gap:5px;grid-template-rows:repeat(5,minmax(44px,1fr))}
+#alphabet button{font-size:clamp(25px,7vw,38px)}#alphabet .wide{font-size:clamp(16px,4.4vw,24px);gap:.25em}
+.group{padding:5px}.big{font-size:10vw}.letters{font-size:5.4vw;max-width:7.2em}.group .few{font-size:8.5vw;max-width:4em}
+.suggest{gap:6px}.suggest button{font-size:clamp(15px,3.7vw,22px)}
+}
+@media(max-width:380px){.speak{padding:0 9px;min-width:63px}nav button{font-size:14px;padding:0 3px}.helper svg{display:none}.grid button{font-size:16px}.grid svg{width:1.22em;height:1.22em}.three button{font-size:16px}.suggest button{font-size:14px}}
+@media(max-height:650px){
+#app{--gap:8px;padding-top:8px;padding-bottom:5px}.screen{min-height:78px;padding:8px 12px}.speak{min-height:52px}.answer{font-size:min(10vw,12vh)}.grid svg{display:none}.three{height:78px}.tools{height:60px}.group{gap:6px}.letters{font-size:min(3.4vw,4.4vh)}.big{font-size:min(7vw,8vh)}.group .few{font-size:min(6vw,7vh)}footer{min-height:30px}footer button{min-height:34px}
+}
+@media(max-height:650px) and (max-width:700px){.letters{font-size:5vw}.big{font-size:9vw}.answer{font-size:13vw}}
+@media(max-height:520px) and (min-width:701px){
+#app{min-height:365px;--radius:12px;--gap:6px;padding:5px 14px}header nav{padding:2px}nav button,#setup{height:37px}nav button{font-size:15px}.brand{font-size:19px}
+.screen{min-height:50px;padding:4px 10px}.speak{min-height:44px;font-size:21px}.three,.tools{height:44px}.three button,.tools button{flex-direction:row;font-size:18px}
+footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{font-size:17px}.answer{flex-direction:row;gap:20px}.sign{font-size:44px}
+#alphabet{grid-template-rows:repeat(5,minmax(30px,1fr));gap:4px}#alphabet button{font-size:23px}#alphabet .wide{font-size:18px}#phrases .phead,.suggest{height:36px}.phead button{font-size:17px}
+#text{font-size:26px}#text.long,#text.verylong{font-size:21px}#clear{min-height:41px}
+}
+@media(min-width:701px) and (max-height:700px){
+ #alphabet{grid-template-rows:repeat(5,minmax(35px,1fr))}
+ .letters{font-size:min(3.4vw,4.45vh)}.big{font-size:min(7vw,8vh)}
+ .group{gap:7px}
+}
+@media(min-width:701px) and (max-height:520px){#alphabet{grid-template-rows:repeat(5,minmax(28px,1fr))}}
+@media(max-width:700px) and (max-height:710px){.grid svg{display:none}.screen{min-height:79px}.suggest{height:43px}}
+@media(max-width:700px){.letters b.action{font-size:.78em}.group .few b.action{width:auto;max-width:100%;font-size:.65em}.group{padding:4px}.group .letters{row-gap:.16em}.group .few{max-width:100%}.group .few b:not(.action){width:1.2em}}
+
+#options{padding-top:0}
+#options .bar{position:sticky;top:0;z-index:1;background:white;padding:15px 0 13px;margin:0;border-bottom:1px solid #dbe1ec}
+#options h3{color:#173486}
+.voicing label{font-size:18px;font-weight:650;display:block;margin:12px 0 7px}
+.voicing{padding:0 0 15px;border-bottom:1px solid #dbe1ec}
+.voicing select{display:block;width:100%;color:#172645;background:#f3f6fd;border-radius:12px;border:1.5px solid #92a5ce;min-height:50px;font:inherit;font-size:18px;padding:8px}
+.voicing input{accent-color:#304fc7;width:100%;height:34px;margin:0;display:block}
+.voicing .scales{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.voicing output{float:right;font-size:16px;color:#3a5486}
+.voicing .row{margin-top:12px}
+.voicing .row button{padding:8px 9px;font-size:18px}
+#voiceStatus:empty{display:none}
+#options #voiceHint,#voiceStatus{font-size:16px}
+.replies{border-bottom:1px solid #dbe1ec;padding:0 0 8px}
+.replies summary{padding:17px 0 10px;cursor:pointer;font-size:19px;font-weight:650;color:#173486}
+.replies .switchline{border:0;padding:4px 0;font-size:17px}
+.replies input[type="checkbox"]{margin:0;flex:0 0 25px;height:25px;width:25px}
+.replies .row{gap:8px}
+.replies button:disabled{opacity:.48}
+#options .replies p{font-size:16px}
+@media(max-width:400px){.voicing .scales{gap:15px}.voicing label,.voicing output{font-size:16px}}
+</style>
+<script defer src="voice.js"></script>
 </head>
 <body>
-  <a href="https://two-touch-words-7m42.velvetygrebe65.chatgpt.site/" rel="noreferrer">Open the communication board</a>
+<main id="app">
+<header>
+<h1 class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M4 14C4 7 9 3 15 3h11c7 0 11 5 11 11v9c0 6-4 11-11 11H16L8 39V32C5 30 4 27 4 23Z"/><path stroke="white" stroke-width="3.4" d="M13 16v5m7-10v15m7-12v9"/></svg>Two Touch</h1>
+<nav aria-label="Communication modes">
+<button data-mode="reply" data-icon="talk" aria-pressed="true">Yes / No</button>
+<button data-mode="phrases" data-icon="grid">Phrases</button>
+<button data-mode="abc" data-icon="keyboard">A–Z</button>
+<button data-mode="split" data-icon="pair">Two buttons</button>
+</nav>
+<button id="setup" aria-label="Settings and help" data-icon="gear"></button>
+</header>
+<section class="screen" aria-label="Message">
+<div class="message"><div id="text" role="status" aria-live="polite" aria-atomic="true" tabindex="0"></div></div>
+<button type="button" id="clear" aria-label="Clear message" data-icon="erase"><span>Clear</span></button>
+<button class="speak" id="speak" data-icon="speaker" disabled>Speak</button>
+</section>
+<section class="page" id="reply" aria-label="Quick replies">
+<div class="split">
+<button class="answer yes" data-say="Yes"><span class="sign" data-icon="check"></span>YES</button>
+<button class="answer no" data-say="No"><span class="sign" data-icon="x"></span>NO</button>
+</div>
+<div class="three">
+<button class="box" data-say="Not sure" data-icon="unsure">Not sure</button>
+<button class="box" data-say="Wait" data-icon="hand" style="--symbol:#9b5609">Wait</button>
+<button class="box" data-say="Something else" data-icon="talk" style="--symbol:#684abb">Something else</button>
+</div>
+</section>
+<section class="page" id="phrases" aria-label="Phrases" hidden>
+<div class="phead"><button aria-pressed="true" id="needs">My needs</button><button aria-pressed="false" id="personal">Conversation</button></div>
+<div class="grid" id="phraseList"></div>
+</section>
+<section class="page" id="spell" aria-label="Spelling" hidden>
+<div class="suggest" id="suggestions" aria-label="Optional word completions" hidden></div>
+<div id="alphabet" aria-label="Alphabet"></div>
+<div id="two" class="split" hidden>
+<button class="box group" id="left"></button>
+<button class="box group" id="right"></button>
+</div>
+<div class="tools" id="tools" hidden>
+<button class="box" id="back" data-icon="undo">Back</button>
+<button class="box" id="space" data-icon="space">Space</button>
+<button class="box" id="del" data-icon="delete">Delete</button>
+</div>
+</section>
+<footer><div class="helper" data-icon="info">This board can’t call a nurse.</div>
+<button id="auto" role="switch" aria-label="Speak quick replies and phrases automatically" aria-checked="false">Auto-speak<span class="track"></span></button>
+</footer>
+</main>
+<div id="toast" role="alert" hidden></div>
+<dialog id="confirm" aria-labelledby="ctitle">
+<h2 id="ctitle">Clear your message?</h2>
+<div class="row"><button id="cancel">Keep it</button><button id="discard" class="primary">Clear</button></div>
+</dialog>
+<dialog id="options" aria-labelledby="otitle">
+<div class="bar"><h2 id="otitle">Settings &amp; help</h2><button class="primary" id="close">Done</button></div>
+<section class="voicing" aria-label="Voice controls">
+<label for="voiceChoice">Voice</label>
+<select id="voiceChoice" aria-describedby="voiceHint"></select>
+<p id="voiceHint"></p>
+<div class="scales">
+<div><label for="pitch">Pitch <output id="pitchValue" for="pitch"></output></label>
+<input type="range" min="86" max="114" step="2" id="pitch" value="100"></div>
+<div><label for="rate">Speed <output id="rateValue" for="rate"></output></label>
+<input type="range" min="80" max="120" step="5" id="rate" value="100"></div>
+</div>
+<div class="row"><button type="button" id="previewVoice" class="primary">Play sample</button><button type="button" id="resetVoice">Reset voice</button></div>
+<p role="status" id="voiceStatus"></p>
+</section>
+<details class="voicing replies" id="recordings">
+<summary id="recSummary">Recorded replies</summary>
+<p>Use a familiar voice for a quick reply. Choose a recording of the exact words, then play it to check. The board keeps the file on this device.</p>
+<label for="recKey">Reply</label><select id="recKey"></select>
+<input hidden id="recFile" type="file" accept="audio/*,.mp3,.m4a,.wav">
+<div class="row">
+<button type="button" id="recChoose">Choose file</button>
+<button type="button" id="recPlay">Play</button>
+<button type="button" id="recRemove">Remove</button>
+</div>
+<p role="status" id="recHint"></p>
+<label class="switchline" id="keepRow"><input id="recKeep" type="checkbox"><span>Remember this recording in this browser</span></label>
+</details>
+<h3>Touch and spelling</h3>
+<label class="switchline"><input id="extra" type="checkbox"><span>Use just two buttons<span class="hint">Add Space, Delete and Speak to the letter groups in Two buttons. A partner can also use the separate controls.</span></span></label>
+<label class="switchline"><input id="predict" type="checkbox" checked><span>Suggest words<span class="hint">Tap a suggestion to complete the word and add a space. Your letters stay unchanged until you choose one.</span></span></label>
+<label class="switchline"><input id="guard" type="checkbox"><span>Ignore repeated taps<span class="hint">Pause for half a second after a selection to reduce accidental touches.</span></span></label>
+<h3>Speaking</h3>
+<p>Tap Speak to read the message. Auto-speak reads a quick reply or phrase when you select it. Spelling always waits for Speak.</p>
+<p>Voice preferences are saved on this device when possible. The board does not save or send your messages. If you can’t hear the voice, check your volume and try Calm.</p>
+<h3>Helping someone spell</h3>
+<p>In A–Z, point to each row slowly. Wait for a clear yes, then point to each letter in that row. Tap the letter they choose and check it with them.</p>
+<p>In Two buttons, choose the group containing the letter until the letter appears. Back reverses one choice. Delete removes a typed character. A keyboard’s left and right keys also select groups.</p>
+<p>The two spelling boards share a draft. Switch to quick replies and back without losing it. Reloading clears the draft.</p>
+<p><strong>This board doesn’t contact staff.</strong> For urgent help, alert the nurse immediately.</p>
+</dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const shapes={
+talk:'<path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5.5 3v-5A3 3 0 0 1 3 14V7a3 3 0 0 1 3-3Z"/><path stroke-width="2.65" d="M8 11h.01M12 11h.01M16 11h.01"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+pair:'<rect x="2" y="4" width="8" height="16" rx="2"/><rect x="14" y="4" width="8" height="16" rx="2"/>',
+keyboard:'<rect x="1.5" y="5" width="21" height="14" rx="2.5"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8.5 15h7"/>',
+gear:'<path d="M10 2h4l.55 2.6 2.1 1.2 2.58-.85 2 3.45-2 1.9v3.4l2 1.9-2 3.45-2.58-.85-2.1 1.2L14 22h-4l-.55-2.6-2.1-1.2-2.58.85-2-3.45 2-1.9v-3.4l-2-1.9 2-3.45 2.58.85 2.1-1.2Z"/><circle cx="12" cy="12" r="3.6"/>',
+speaker:'<path d="M3 9v6h4l5 4V5L7 9H3ZM16 8.5a5 5 0 0 1 0 7m2.9-10a9 9 0 0 1 0 13"/>',
+mute:'<rect fill="currentColor" x="5" y="5" width="14" height="14" rx="2"/>',
+check:'<path d="m4 12.4 5.3 5.3L20 6.6"/>',
+x:'<path d="m5 5 14 14M5 19 19 5"/>',
+erase:'<path d="m3 12 9-9a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-9 9H8l-5-5a3 3 0 0 1 0-4Zm4-4 10 8M11 21h10"/>',
+unsure:'<circle cx="12" cy="12" r="9.3"/><path d="M9 9a3.1 3.1 0 0 1 6 .5c0 2.4-3 2.6-3 4.1M12 17h.01"/>',
+hand:'<path d="M6 12V6a1.7 1.7 0 0 1 3.4 0v4-6.5a1.7 1.7 0 0 1 3.4 0V10 4.8a1.7 1.7 0 0 1 3.4 0V11 7.2a1.7 1.7 0 0 1 3.4 0v7.4a7 7 0 0 1-7 7.3c-3.2 0-5-1.5-6.7-3.9l-3.7-5.2a1.8 1.8 0 0 1 2.7-2.3L8 14"/>',
+info:'<circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.2"/>',
+undo:'<path d="M4 5v6h6M4 11a8.3 8.3 0 1 1 2 8"/>',
+delete:'<path d="M8 5h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-6-7 6-7Zm3 4 6 6m0-6-6 6"/>',
+space:'<path d="M3 9v6h18V9"/>',
+nurse:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>',
+breath:'<path d="M12 2v9m0-4c-3-3-5.5-1.5-7.3 3C3.3 13 1 20 4 21l4.5-1c1.5-.5 1.5-2 1.5-4v-5l2-2 2 2v5c0 2 0 3.5 1.5 4l4.5 1c3-1 .7-8-.7-11C17.5 5.5 15 4 12 7Z"/>',
+pain:'<path d="M14 2 4 14h7l-1 8 10-13h-7Z"/>',
+wind:'<path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h9a3 3 0 1 1-3 3"/>',
+drop:'<path d="M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13ZM9 15c0 1.6 1 3 3 3"/>',
+sad:'<circle cx="12" cy="12" r="9.5"/><path d="M8.5 10v.3m7-.3v.3M8.5 16q3.5-4 7 0"/>',
+bed:'<path d="M2 5v15M22 20v-7a3 3 0 0 0-3-3h-7v6M2 16h20"/><circle cx="7" cy="11" r="2.2"/>',
+hot:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+cold:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l3-1-1-3m12 0-1 3 3 1M4 14l3 1-1 3m12 0-1-3 3-1"/>',
+toilet:'<path d="M4 3h5v9H4zm0 9h17a8 8 0 0 1-6 7v2H8l1-3c-3-1-5-3-5-6Zm8-3h8"/>',
+heart:'<path d="M12 21 3.8 12C-1.8 5 7 .2 12 7c5-6.8 13.8-2 8.2 5Z"/>',
+people:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 2q4 1 4 7"/>',
+moon:'<path d="M21 14A9.4 9.4 0 1 1 10 3a8 8 0 0 0 11 11Z"/>',
+glasses:'<circle cx="6" cy="14" r="4.5"/><circle cx="18" cy="14" r="4.5"/><path d="M10.5 14h3M1.5 14 4 5m18.5 9L20 5"/>'
+};
+function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+shapes[name]+'</svg>'}
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
+const phrases=[
+[['Get my nurse','nurse'],['Hard to breathe','breath'],['I’m in pain','pain'],['Need suction','wind'],['Mouth is dry','drop'],['I feel sick','sad'],['Move me','bed'],['Too hot','hot'],['Too cold','cold'],['Toilet','toilet'],['I’m scared','sad'],['Stay with me','people']],
+[['That’s not it','x'],['I’m not done','hand'],['Say it again','undo'],['What happened?','unsure'],['Please explain','talk'],['I have a question','unsure'],['My glasses','glasses'],['Call my family','people'],['I need rest','moon'],['Hold my hand','hand'],['Thank you','heart'],['I love you','heart']]
+];
+const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const words=('PAIN PLEASE PILLOW POSITION NURSE NEED NO HELP HOT HAND HURTS HEART HEAD HOME HOLD HOSPITAL YES YOU YOUR WATER WAIT WANT WHAT WHEN WHERE WHO WHY WIFE WARM WORRIED WASH I ICE IT IN IS ITCHY IV LOVE LEG LIGHT LEFT LIPS LOOK LITTLE LUNGS BACK BREATHE BED BLANKET BETTER BAD BATHROOM BOTH BURNING COLD CALL CAN COUGH CHEST CHAIR CHANGE CAN’T CLEAN DOCTOR DRY DO DON’T DIZZY DAUGHTER DOING DID DONE DOWN DRINK EYES EAR EAT ENOUGH EXPLAIN FAMILY FACE FEEL FEET FINE FOR FRIEND FINGER GET GOOD GO GLASSES GIVE GOWN GUM HARD RIGHT ROLL REST ROOM READ REMOTE RAISE REPEAT SICK SUCTION SLEEP STAY SON SCARED SIT SEE STOP SORE STOMACH SIDE SHORT SCRATCH TALK TIRED THIRSTY TOILET THANK TIME THROAT TURN TUBE TOO THINK TODAY TELL TAKE TRY MY MOUTH ME MORE MOVE MASK MEDICINE MOM MUSIC MUCH MOTHER MAN MAYBE NECK NOW NOSE NAME NOT NOTHING NEXT NIGHT OKAY ON OUT OFF OTHER OVER OPEN ONE OF UP UNDER UNCLEAR VERY VISIT VOICE QUIET QUESTION KIND KEEP KNOW KNEE JAW JUST ARM AIR AWAKE AGAIN AND ARE AM ANKLE ANXIOUS ABOUT ALL X-RAY ZIP').replaceAll('’','').replace('X-RAY','XRAY').split(' ');
+let mode='reply',reply='',draft='',trail=[],choices=[],instant=false,talking=null,lastTap=-Infinity,toastTimer,spokenTimer;
+const isSpelling=()=>mode==='abc'||mode==='split';
+const message=()=>isSpelling()?draft:reply;
+function note(txt){clearTimeout(toastTimer);$('toast').textContent=txt;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+function block(){const now=performance.now();if($('guard').checked&&now-lastTap<500)return true;lastTap=now;return false}
+const prefsKey='two-touch-voice-v1';
+const defaults={voice:'',pitch:100,rate:100};
+let prefs={...defaults},voices=[],ctx,activeSource,testing=false;
+function loadPrefs(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(prefsKey));
+    if(!saved)return;
+    if(typeof saved.voice==='string')prefs.voice=saved.voice;
+    if(Number.isFinite(saved.pitch))prefs.pitch=Math.max(86,Math.min(114,saved.pitch));
+    if(Number.isFinite(saved.rate))prefs.rate=Math.max(80,Math.min(120,saved.rate));
+  }catch{}
+}
+function savePrefs(){try{localStorage.setItem(prefsKey,JSON.stringify(prefs))}catch{}}
+const voiceId=v=>v.voiceURI||v.name+'/'+v.lang;
+const byName=/\b(Alex|Evan|Nathan|Tom|Aaron|Reed|Guy|David|Mark|Christopher|Eric|Roger|Andrew|Brian|Daniel|Oliver|Arthur|James|Lee|Gordon|Liam|Rishi|Ryan|Fred)\b/i;
+function rankVoice(v){
+  const us=/^en[-_]US/i.test(v.lang);
+  const male=byName.test(v.name);
+  return (male?90:0)+(us?35:0)+(v.default?2:0)+(/premium|enhanced|natural/i.test(v.name)?12:0)-(/novelty|whisper|bad news|good news|hysterical|junior|bells|bubbles|bahh|superstar|jester|wobble|boing|albert|zarvox|trinoids|organ|cellos/i.test(v.name)?400:0);
+}
+function selectedVoice(){return voices.find(v=>voiceId(v)===prefs.voice)}
+function voiceExplanation(){
+  const v=selectedVoice(),auto=voices[0];
+  $('voiceHint').textContent=v
+    ?'This device voice will read both quick replies and typed messages.'
+    :'Calm is a synthetic voice for quick replies and familiar words. '+(auto?'Other sentences use '+auto.name+' on this device.':'Without a local English voice, new words are spelled aloud.');
+}
+function listVoices(){
+  let all=[];
+  try{all=window.speechSynthesis?.getVoices()||[]}catch{}
+  voices=all.filter(v=>v.localService&&/^en([-_]|$)/i.test(v.lang)&&rankVoice(v)>=0).sort((a,b)=>rankVoice(b)-rankVoice(a)||a.name.localeCompare(b.name));
+  const opts=[['','Calm male (built in)'],...voices.map(v=>[voiceId(v),v.name+' · '+v.lang])];
+  $('voiceChoice').replaceChildren(...opts.map(([id,txt])=>{
+    let element=document.createElement('option');element.value=id;element.textContent=txt;return element;
+  }));
+  $('voiceChoice').value=selectedVoice()?prefs.voice:'';
+  voiceExplanation();
+}
+function showControls(){
+  for(const k of ['pitch','rate']){
+    $(k).value=prefs[k];$(k+'Value').textContent=prefs[k]+'%';
+  }
+}
+function speechLabel(){
+  $('speak').innerHTML=talking&&!testing?icon('mute')+'Stop':icon('speaker')+'Speak';
+  $('speak').disabled=!message().trim();
+  $('previewVoice').textContent=talking&&testing===true?'Stop sample':'Play sample';
+  $('recPlay').textContent=talking&&testing==='clip'?'Stop':'Play';
+}
+function hush(){
+  if(!talking)return;
+  talking=null;testing=false;clearTimeout(spokenTimer);
+  try{if(activeSource){activeSource.stop();activeSource=null}}catch{}
+  try{window.speechSynthesis.cancel()}catch{}
+  speechLabel();
+}
+function notice(s){
+  if($('options').open){$('voiceStatus').textContent=s;return}
+  note(s)
+}
+function readyAudio(){
+  try{
+    if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state!=='running')ctx.resume().catch(()=>{});
+  }catch{}
+}
+function stretchClip(input,mult){
+  // Match overlapping waveforms to change duration separately from pitch.
+  if(Math.abs(mult-1)<.008||input.duration<.15)return input;
+  const hz=input.sampleRate,src=input.getChannelData(0);
+  const hop=Math.round(hz*.03),seek=Math.round(hz*.009);
+  const target=ctx.createBuffer(1,Math.round(src.length*mult),hz);
+  const dst=target.getChannelData(0);
+  dst.set(src.subarray(0,hop*2));
+  for(let pos=hop;pos<dst.length;pos+=hop){
+    const ideal=Math.round(pos/mult);
+    let best=ideal,score=-Infinity;
+    const hi=Math.min(ideal+seek,src.length-hop);
+    const step=Math.max(1,Math.round(hz/10000));
+    const stride=Math.max(1,Math.round(hz/6500));
+    const prior=pos;
+    for(let i=Math.max(0,ideal-seek);i<hi;i+=step){
+      let xy=0,xx=1e-9,yy=1e-9;
+      for(let k=0;k<hop&&prior+k<dst.length;k+=stride){
+        const a=dst[prior+k],b=src[i+k];
+        xy+=a*b;xx+=a*a;yy+=b*b;
+      }
+      const value=xy/Math.sqrt(xx*yy)-.055*Math.abs(i-ideal)/seek;
+      if(value>score){score=value;best=i}
+    }
+    for(let k=0;k<hop&&pos+k<dst.length;k++){
+      const w=.5-.5*Math.cos(Math.PI*k/hop);
+      dst[pos+k]=dst[pos+k]*(1-w)+(src[best+k]||0)*w;
+      if(pos+hop+k<dst.length)dst[pos+hop+k]=src[best+hop+k]||0;
+    }
+  }
+  return target;
+}
+async function recorded(txt,job){
+  const key=txt.toUpperCase();
+  try{
+    const book=job.clip?{[key]:job.clip}:window.wordAudio;
+    if(!ctx||!book)throw Error();
+    if(ctx.state!=='running')await ctx.resume();
+    if(talking!==job)return;
+    const has=w=>Object.prototype.hasOwnProperty.call(book,w);
+    const sequence=has(key)?[key]:key.split(/ +/).flatMap(w=>has(w)?[w]:Array.from(w));
+    for(const part of sequence){
+      if(talking!==job)return;
+      if(!has(part))throw Error();
+      const bytes=Uint8Array.from(atob(book[part]),v=>v.charCodeAt(0));
+      const buffer=await new Promise((ok,fail)=>ctx.decodeAudioData(bytes.buffer,ok,fail));
+      if(talking!==job)return;
+      const src=ctx.createBufferSource();activeSource=src;
+      src.buffer=job.clip?buffer:stretchClip(buffer,prefs.pitch/prefs.rate);
+      src.playbackRate.value=job.clip?1:prefs.pitch/100;
+      src.connect(ctx.destination);
+      await new Promise(done=>{src.onended=done;src.start()});
+      if(activeSource===src)activeSource=null;
+      src.disconnect();
+    }
+  }catch{if(talking===job)notice('Audio unavailable. Read the message on screen.')}
+  finally{if(talking===job){talking=null;testing=false;speechLabel()}}
+}
+function read(sample=false){
+  const txt=sample==='clip'?$('recKey').value:sample?'I have a question':message().trim();if(!txt)return;
+  hush();readyAudio();testing=sample;
+  const job={};talking=job;speechLabel();
+  $('voiceStatus').textContent='';
+  const key=txt.toUpperCase();
+  if(sample==='clip'||(!sample&&!isSpelling()))job.clip=recordings.get(key);
+  const known=w=>Object.prototype.hasOwnProperty.call(window.wordAudio||{},w);
+  const local=selectedVoice(),hasClip=known(key)||key.split(/ +/).every(known);
+  const voice=local||voices[0];
+  const backup=()=>{if(talking!==job||job.fallback)return;job.fallback=true;clearTimeout(spokenTimer);recorded(txt,job)};
+  if(job.clip||(!local&&hasClip)){backup();return}
+  try{
+    const synth=window.speechSynthesis;
+    if(!voice||!synth||!window.SpeechSynthesisUtterance){backup();return}
+    const say=new window.SpeechSynthesisUtterance(!sample&&isSpelling()&&txt.length>1?txt.toLowerCase():txt);
+    say.lang=voice.lang;say.voice=voice;say.rate=.96*prefs.rate/100;say.pitch=prefs.pitch/100;
+    job.utterance=say;
+    say.onend=()=>{if(talking!==job||job.fallback)return;clearTimeout(spokenTimer);talking=null;testing=false;speechLabel()};
+    say.onerror=backup;
+    say.onstart=()=>{if(talking===job)clearTimeout(spokenTimer)};
+    spokenTimer=setTimeout(()=>{if(talking===job){backup();synth.cancel()}},4700);
+    synth.speak(say);
+  }catch{backup()}
+}
+// Personal recordings are optional. Nothing leaves the page.
+const recordings=new Map(),kept=new Set(),clipKeys=['Yes','No','Not sure','Wait','Something else',...phrases.flat().map(a=>a[0])];
+const diskKey=k=>'two-touch-local-clip-v1-'+k;
+const currentKey=()=>$('recKey').value;
+let changeId=0;
+function showRecording(status=''){
+  const key=currentKey(),has=recordings.has(key);
+  $('recSummary').textContent='Recorded replies'+(recordings.size?' ('+recordings.size+')':'');
+  $('recHint').textContent=status||(has?(kept.has(key)?'This clip is saved in this browser.':(recordings.get(key)===window.localYes?'This copy includes a recorded “Yeah” for Yes. Remove turns it off until you reload.':'Active until you reload.')):'This reply uses the selected voice.');
+  $('recKeep').checked=kept.has(key);
+  $('keepRow').hidden=!has||recordings.get(key)===window.localYes;
+  $('recPlay').disabled=$('recRemove').disabled=!has;
+}
+function forgetClip(key){
+  if(!kept.has(key))return true;
+  try{localStorage.removeItem(diskKey(key));kept.delete(key);return true}
+  catch{showRecording('Could not remove the saved clip. Check browser storage.');return false}
+}
+function setupRecordings(){
+  if(window.localYes)recordings.set('YES',window.localYes);
+  $('recKey').replaceChildren(...clipKeys.map(name=>{
+    const k=name.toUpperCase(),opt=document.createElement('option');opt.textContent=name;opt.value=k;
+    try{const stored=localStorage.getItem(diskKey(k));if(stored&&stored.length<1400000){recordings.set(k,stored);kept.add(k)}}catch{}
+    return opt;
+  }));
+  $('recKey').value='YES';showRecording();
+  $('recKey').onchange=()=>{hush();changeId++;showRecording()};
+  $('recChoose').onclick=()=>{hush();$('recFile').click()};
+  $('recFile').onchange=async()=>{
+    const file=$('recFile').files[0];if(!file)return;
+    $('recFile').value='';
+    const key=currentKey(),id=++changeId;hush();readyAudio();
+    if(file.size>1000000||!file.size){showRecording('Choose a short audio file under 1 MB.');return}
+    try{
+      const bin=await file.arrayBuffer();
+      const b=await new Promise((ok,fail)=>ctx.decodeAudioData(bin.slice(0),ok,fail));
+      if(id!==changeId)return;
+      if(b.duration>10||b.duration<.1){showRecording('Choose a short clip up to 10 seconds.');return}
+      const bytes=new Uint8Array(bin);let raw='';
+      for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));
+      if(!forgetClip(key))return;
+      recordings.set(key,btoa(raw));showRecording('Ready. Press Play to check your reply. Reloading clears it unless you choose to remember it.');
+    }catch{if(id===changeId)showRecording('Cannot play this file. Try an MP3 or WAV.')}
+  };
+  $('recKeep').onchange=()=>{
+    const key=currentKey();
+    if(!$('recKeep').checked){if(forgetClip(key))showRecording();return}
+    try{localStorage.setItem(diskKey(key),recordings.get(key));kept.add(key);showRecording()}
+    catch{showRecording('Storage unavailable. This clip will clear on reload.')}
+  };
+  $('recPlay').onclick=()=>{if(talking&&testing==='clip')hush();else if(recordings.has(currentKey()))read('clip')};
+  $('recRemove').onclick=()=>{hush();changeId++;const key=currentKey();if(!forgetClip(key))return;recordings.delete(key);showRecording()};
+}
+setupRecordings();
+loadPrefs();showControls();listVoices();
+try{window.speechSynthesis?.addEventListener('voiceschanged',listVoices)}catch{}
+$('voiceChoice').onchange=()=>{hush();prefs.voice=$('voiceChoice').value;savePrefs();voiceExplanation()};
+for(const key of ['pitch','rate'])$(key).oninput=()=>{
+  hush();prefs[key]=Number($(key).value);showControls();savePrefs();
+};
+$('previewVoice').onclick=()=>{if(talking&&testing===true)hush();else read(true)};
+$('resetVoice').onclick=()=>{hush();prefs={...defaults};showControls();listVoices();savePrefs();$('voiceStatus').textContent='Voice settings reset.'};
+$('options').onclose=()=>{if(testing)hush()};
+function display(){
+  let txt=message();const el=$('text');
+  el.className=(!txt?'placeholder':txt.length>35?'verylong':txt.length>14?'long':'')+(isSpelling()&&txt?' typing':'');
+  el.textContent=txt||({reply:'Choose a reply',phrases:'Choose a phrase',abc:'Choose a letter',split:'Find your letter'})[mode];
+  el.scrollTop=el.scrollHeight;
+  $('clear').disabled=!txt;speechLabel();
+  document.querySelectorAll('[data-say]').forEach(b=>b.classList.toggle('chosen',b.dataset.say===reply));
+  if(isSpelling())updateSpell();
+}
+function setMode(next){
+  hush();
+  if(mode!==next && !isSpelling())reply='';
+  if(mode!==next)trail=[];
+  mode=next;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('reply').hidden=mode!=='reply';$('phrases').hidden=mode!=='phrases';
+  $('spell').hidden=!isSpelling();$('alphabet').hidden=mode!=='abc';$('two').hidden=$('tools').hidden=mode!=='split';
+  $('auto').style.visibility=isSpelling()?'hidden':'visible';
+  display();
+}
+function chooseQuick(txt){
+  if(block())return;
+  hush();reply=txt;display();
+  if(instant)read();
+}
+function makeButton(label,css,fn,shape){
+ const b=document.createElement('button');b.className=css;b.textContent=label;
+ if(shape)b.insertAdjacentHTML('afterbegin',icon(shape));
+ b.onclick=fn;return b;
+}
+function fillPhrases(index){
+  $('needs').setAttribute('aria-pressed',index===0);$('personal').setAttribute('aria-pressed',index===1);
+  $('phraseList').replaceChildren(...phrases[index].map(([label,shape],i)=>{
+    const b=makeButton(label,'box'+(!index&&i<3?' urgent':''),()=>chooseQuick(label),shape);
+    b.dataset.say=label;return b;
+  }));display();
+}
+function rootGroups(){
+ return $('extra').checked?[[...abc.slice(0,13),'Space','Delete'],[...abc.slice(13),'Speak']]:[abc.slice(0,13),abc.slice(13)]
+}
+function drawGroup(b,items){
+  b.replaceChildren();b.setAttribute('aria-label',items.join(', '));
+  const letters=items.filter(l=>l.length===1);
+  if(items.length===1||letters.length>4){
+    const t=document.createElement('span');t.className='big'+(items.length===1?(items[0].length===1?' single':' oneAction'):'');
+    t.textContent=items.length===1?items[0]:letters[0]+'–'+letters[letters.length-1];b.append(t);
+    if(items.length===1)return;
+  }
+  const s=document.createElement('span');s.className='letters'+(items.length<=4?' few':'');
+  for(const item of items){let l=document.createElement('b');l.textContent=item;if(item.length>1)l.className='action';s.append(l)}
+  b.append(s);
+}
+function updateSpell(){
+  const allowed=draft.length>0;
+  $('del').disabled=$('keydel').disabled=!allowed;
+  $('space').disabled=$('keyspace').disabled=!allowed||draft.endsWith(' ');
+  $('back').disabled=!trail.length;
+  if(mode==='split'){
+    if(!trail.length)choices=rootGroups();
+    else {const group=trail[trail.length-1];const n=Math.ceil(group.length/2);choices=[group.slice(0,n),group.slice(n)]}
+    drawGroup($('left'),choices[0]);drawGroup($('right'),choices[1]);
+  }
+  const prefix=draft.split(' ').pop();
+  const matches=prefix?words.filter(w=>w.startsWith(prefix)&&w.length>prefix.length).slice(0,3):['I','NEED','PLEASE'];
+  $('suggestions').hidden=!$('predict').checked;
+  if(!matches.length){const cue=document.createElement('span');cue.style.cssText='grid-column:1/-1;align-self:center;text-align:center;font-weight:600;color:#3a5177;font-size:clamp(16px,2vw,23px)';cue.textContent='Tap Space to finish the word.';$('suggestions').replaceChildren(cue);return;}
+  $('suggestions').replaceChildren(...matches.map(w=>{
+    const b=makeButton(w,'',()=>{if(!block())edit(draft.slice(0,draft.length-prefix.length)+w+' ')});
+    b.setAttribute('aria-label','Add word '+w);return b
+  }));
+}
+function edit(txt){hush();draft=txt;trail=[];display()}
+function action(x){
+  if(x==='Speak'){trail=[];updateSpell();if(!draft)note('Choose a letter first.');else read();return}
+  if(x==='Delete'){edit(draft.slice(0,-1));return}
+  if(x==='Space'){edit(draft&& !draft.endsWith(' ')?draft+' ':draft);return}
+  edit(draft+x);
+}
+function pick(idx){
+ if(block())return;
+ const selected=choices[idx];
+ if(selected.length===1)action(selected[0]);
+ else {trail.push(selected);updateSpell()}
+}
+function goBack(){if(trail.length){trail.pop();updateSpell()}}
+for(const [i,l] of abc.entries())$('alphabet').append(makeButton(l,'box'+(Math.floor(i/6)%2?' alt':''),()=>{if(!block())action(l)}));
+for(const [x,id,shape] of [['Space','keyspace','space'],['Delete','keydel','delete']]){
+ const b=makeButton(x,'box wide',()=>{if(!block())action(x)},shape);b.id=id;$('alphabet').append(b)
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+document.querySelectorAll('#reply [data-say]').forEach(b=>b.onclick=()=>chooseQuick(b.dataset.say));
+$('needs').onclick=()=>fillPhrases(0);$('personal').onclick=()=>fillPhrases(1);
+$('left').onclick=()=>pick(0);$('right').onclick=()=>pick(1);$('back').onclick=goBack;
+$('space').onclick=()=>{if(!block())action('Space')};$('del').onclick=()=>{if(!block())action('Delete')};
+$('speak').onclick=()=>talking?hush():read();
+$('auto').onclick=()=>{instant=!instant;$('auto').setAttribute('aria-checked',instant);if(!instant)hush();note(instant?'Quick replies and phrases will speak aloud.':'Tap Speak to read a message.')};
+$('clear').onclick=()=>{hush();if(isSpelling())$('confirm').showModal();else{reply='';display()}};
+$('cancel').onclick=()=>$('confirm').close();
+$('discard').onclick=()=>{$('confirm').close();edit('')};
+$('setup').onclick=()=>{hush();listVoices();$('voiceStatus').textContent='';$('options').showModal();$('options').scrollTop=0};$('close').onclick=()=>$('options').close();
+$('extra').onchange=()=>{trail=[];display()};$('predict').onchange=display;
+window.addEventListener('keydown',e=>{
+ if(!isSpelling()||e.repeat||e.altKey||e.metaKey||e.ctrlKey||$('confirm').open||$('options').open)return;
+ if(mode==='split'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pick(e.key==='ArrowLeft'?0:1)}
+ else if(e.key==='Backspace'){e.preventDefault();if(trail.length)goBack();else action('Delete')}
+ else if(e.key==='Escape'){goBack()}
+ else if(/^[a-z]$/i.test(e.key)){e.preventDefault();action(e.key.toUpperCase())}
+ else if(e.key===' '&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();action('Space')}
+});
+fillPhrases(0);setMode('reply');
+</script>
 </body>
 </html>
