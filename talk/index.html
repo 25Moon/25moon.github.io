@@ -176,7 +176,12 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 .replies button:disabled{opacity:.48}
 #options .replies p{font-size:16px}
 @media(max-width:400px){.voicing .scales{gap:15px}.voicing label,.voicing output{font-size:16px}}
+.credits{padding:12px 0;color:#425575;font-size:16px}
+.credits summary{cursor:pointer;min-height:36px}
+#autoSpace{min-height:44px}
+#autoSpace[aria-checked="true"]{color:#2346b9}
 </style>
+<script defer src="english.js"></script>
 <script defer src="voice.js"></script>
 </head>
 <body>
@@ -225,6 +230,7 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 </div>
 </section>
 <footer><div class="helper" data-icon="info">This board can’t call a nurse.</div>
+<button id="autoSpace" role="switch" aria-checked="true" aria-label="Auto-space" aria-describedby="spaceHint" hidden>Auto-space<span class="track"></span></button>
 <button id="auto" role="switch" aria-label="Speak quick replies and phrases automatically" aria-checked="false">Auto-speak<span class="track"></span></button>
 </footer>
 </main>
@@ -262,6 +268,7 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 <label class="switchline" id="keepRow"><input id="recKeep" type="checkbox"><span>Remember this recording in this browser</span></label>
 </details>
 <h3>Touch and spelling</h3>
+<label class="switchline"><input id="spacing" type="checkbox" checked><span>Auto-space<span class="hint" id="spaceHint">Type INEEDHELP to see I NEED HELP. Tap Speak to hear it. Only spaces are added. Turn this off to see exactly what you typed. Your own spaces stay in place.</span></span></label>
 <label class="switchline"><input id="extra" type="checkbox"><span>Use just two buttons<span class="hint">Add Space, Delete and Speak to the letter groups in Two buttons. A partner can also use the separate controls.</span></span></label>
 <label class="switchline"><input id="predict" type="checkbox" checked><span>Suggest words<span class="hint">Tap a suggestion to complete the word and add a space. Your letters stay unchanged until you choose one.</span></span></label>
 <label class="switchline"><input id="guard" type="checkbox"><span>Ignore repeated taps<span class="hint">Pause for half a second after a selection to reduce accidental touches.</span></span></label>
@@ -271,8 +278,10 @@ footer,footer button{min-height:26px;font-size:14px}.grid{gap:5px}.grid button{f
 <h3>Helping someone spell</h3>
 <p>In A–Z, point to each row slowly. Wait for a clear yes, then point to each letter in that row. Tap the letter they choose and check it with them.</p>
 <p>In Two buttons, choose the group containing the letter until the letter appears. Back reverses one choice. Delete removes a typed character. A keyboard’s left and right keys also select groups.</p>
-<p>The two spelling boards share a draft. Switch to quick replies and back without losing it. Reloading clears the draft.</p>
+<p>The two spelling boards share a draft. Auto-space works on this device and remembers your setting. Check the spacing before speaking. Switch to quick replies and back without losing it. Reloading clears the draft.</p>
 <p><strong>This board doesn’t contact staff.</strong> For urgent help, alert the nurse immediately.</p>
+<details class="credits"><summary>English word list credits</summary>
+<p>Adapted from SCOWL, copyright 2000–2011 Kevin Atkinson. UKACD copyright © J Ross Beresford 1993–1999. All rights reserved. WordNet 1.6 copyright 1997 Princeton University. Ispell copyright 1993 Geoff Kuenning. Full notices are included in the word list.</p></details>
 </dialog>
 <script>
 "use strict";
@@ -319,7 +328,164 @@ const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const words=('PAIN PLEASE PILLOW POSITION NURSE NEED NO HELP HOT HAND HURTS HEART HEAD HOME HOLD HOSPITAL YES YOU YOUR WATER WAIT WANT WHAT WHEN WHERE WHO WHY WIFE WARM WORRIED WASH I ICE IT IN IS ITCHY IV LOVE LEG LIGHT LEFT LIPS LOOK LITTLE LUNGS BACK BREATHE BED BLANKET BETTER BAD BATHROOM BOTH BURNING COLD CALL CAN COUGH CHEST CHAIR CHANGE CAN’T CLEAN DOCTOR DRY DO DON’T DIZZY DAUGHTER DOING DID DONE DOWN DRINK EYES EAR EAT ENOUGH EXPLAIN FAMILY FACE FEEL FEET FINE FOR FRIEND FINGER GET GOOD GO GLASSES GIVE GOWN GUM HARD RIGHT ROLL REST ROOM READ REMOTE RAISE REPEAT SICK SUCTION SLEEP STAY SON SCARED SIT SEE STOP SORE STOMACH SIDE SHORT SCRATCH TALK TIRED THIRSTY TOILET THANK TIME THROAT TURN TUBE TOO THINK TODAY TELL TAKE TRY MY MOUTH ME MORE MOVE MASK MEDICINE MOM MUSIC MUCH MOTHER MAN MAYBE NECK NOW NOSE NAME NOT NOTHING NEXT NIGHT OKAY ON OUT OFF OTHER OVER OPEN ONE OF UP UNDER UNCLEAR VERY VISIT VOICE QUIET QUESTION KIND KEEP KNOW KNEE JAW JUST ARM AIR AWAKE AGAIN AND ARE AM ANKLE ANXIOUS ABOUT ALL X-RAY ZIP').replaceAll('’','').replace('X-RAY','XRAY').split(' ');
 let mode='reply',reply='',draft='',trail=[],choices=[],instant=false,talking=null,lastTap=-Infinity,toastTimer,spokenTimer;
 const isSpelling=()=>mode==='abc'||mode==='split';
-const message=()=>isSpelling()?draft:reply;
+// Keep the keystrokes separate from the displayed message. No guessed
+// boundary consumes a Delete press or changes an explicit space.
+const spacingKey='two-touch-auto-space-v1';
+let autoSpacing=true,spacedDraft='';
+try{autoSpacing=localStorage.getItem(spacingKey)!=='off'}catch{}
+
+// The short words below and the board's own vocabulary have priority over
+// rarer words and names. Only spaces can be inserted by the segmenter.
+const familiar=new Set([...words,...(
+  'A AN THE I IM IVE ID ILL YOU YOURE YOUR YOURS YOURSELF WE OUR US HE SHE HIM HIS HER THEY '+
+  'THEM THEIR IT ITS ME MY MYSELF MINE AT ON IN AS OF BY UP TO OUT INTO FOR OR AND BUT '+
+  'SO IF IS AM ARE WAS WERE BE BEEN BEING DO DOES DID GOT GET HAD HAS HAVE CAN COULD MAY MIGHT '+
+  'WILL WOULD SHOULD MUST THAT THIS THESE THOSE THAN THEN THERE HERE HOW WHEN WHY WHAT WHO WHICH WHERE FROM WITH ABOUT '+
+  'AGAIN NOW SOON BEFORE AFTER DURING WHILE UNTIL YET LATER LONG AGO TODAY DAY DAYS TOMORROW TONIGHT MORNING EVENING YESTERDAY AFTERNOON NOT '+
+  'NO YES NEVER NONE SOME ANY ALL EACH BOTH TOO MORE MOST LESS FEW MANY MUCH LOT OFF OTHER ONLY JUST STILL '+
+  'OVER UNDER AWAY AROUND FIRST LAST REALLY VERY ALSO ALREADY MAYBE ALMOST PLEASE WAIT CANT CANNOT DONT WONT DIDNT DOESNT COULDNT SHOULDNT '+
+  'WOULDNT ISNT ARENT HAVENT HASNT HADNT WASNT THATS WHATS LETS NEED WANT WANTS LIKE LOVE GO GOING COME BACK TAKE ASK SEE '+
+  'SAY CALL TELL SIT STAND PUT MOVE HOLD HELP STAY OK OKAY HI HEY HELLO YEAH YEP NAH YUP FINE GOOD GREAT '+
+  'SURE RIGHT WRONG TRUE THANK THANKS BYE GOODBYE SORRY HAPPY SAD MAD WELL USE EAT FIX NICE BETTER BAD WORSE MISS STOP '+
+  'START TRY HURT HURTS PAIN AIR BREATHE BREATH BREATHING THIRSTY HUNGRY SLEEPY TIRED REST SLEEP HOT COLD WATER FOOD ICE NURSE DOCTOR '+
+  'HOSPITAL HAND MOUTH DRY BATHROOM BATH PEE POOP BED HOME TALK HEAR UNDERSTAND MOM MUM DAD DADDY MAMA PAPA SON WIFE HUSBAND '+
+  'FAMILY KIDS DOG CAT GOD PHONE KNOW TOGETHER THINK TIME WATCH TV SCARED BRING GIVE DOWN FEEL FEELING WARM COMFORTABLE UNCOMFORTABLE HAPPENED '+
+  'BODY OUTSIDE INSIDE SOMETHING ELSE ANYTHING SOMEONE ENOUGH ANOTHER LITTLE GLASS CUP PILLOW SUCTION TURN SIDE HEAD UPSET BACKACHE HEADACHE WEAK STRONG '+
+  'POSITION RESTROOM LIGHTS MEDS CELL CREAM PACK MEDICINE OXYGEN CARE BREAK CHECK TEST MESSAGE'
+).split(' ')]);
+const conversational=new Set((
+  'ABLE YEA NOPE DEAR HONEY HUN BUD PAL GUY GUYS MAN MEN BOY GIRL KID BABY BOYS GIRLS BRO SIS BROTHER SISTER '+
+  'AUNT UNCLE SONS DAUGHTER GRANDMA GRANDPA GRANDMOTHER GRANDFATHER GRANDKIDS GRANDSON GRANDDAUGHTER NEPHEW NIECE FRIENDS PEOPLE PERSON ONE TWO THREE FOUR FIVE SIX '+
+  'SEVEN EIGHT NINE TEN ZERO HALF BIG SMALL TOP END RED BLUE OLD NEW FUN LOW HIGH FAR SAFE SLOW FAST SHORT '+
+  'OPEN SHUT CLOSED LOUD LOUDER DIM WET DIRTY CLEAN SORE NUTS FULL EMPTY BEST SAME REAL LET GETTING SEEM TRYING BEGIN BEG '+
+  'KEEP KEPT MEAN MEANT ASKED WRITE READ READS SEND SENT TEXT TURNED TOUCH HOLDING MIND TOLD REMEMBER HEARD HEARING TALKING TAKING MEET '+
+  'MET SAID SAYS SAYING BRINGING GOES GONE CAME LEAVE STAYING LEFT WALK WALKING WORK MAKE MADE DOING DONE RESTING SLEEPING SEEING VISITING '+
+  'COMING MOVING STANDING SITTING DRINKING EATING FIXED CHANGE SHOW SHOWED FIND LOST NEEDING WAITING HAPPEN UNDERSTOOD NOSE EAR EARS EYE EYES NECK '+
+  'GUMS LIP LIPS JAW TEETH TOOTH TONGUE CHIN HAIR CHEEK FACE SKIN THROAT CHEST HEART LUNG LUNGS BELLY TUMMY STOMACH ARM ARMS '+
+  'ELBOW SHOULDER SHOULDERS WRIST FINGERS HANDS HIP HIPS LEG LEGS ANKLES KNEES FOOT FEET TOE TOES BUTT BOTTOM REAR SPINE RIBS ABDOMEN '+
+  'CUT SORES ACHE ACHES ACHING PAINFUL PRESSURE CRAMP CRAMPS BURN BURNS ITCH ITCHES NUMB STIFF SHARP DULL EXHAUSTED DROWSY NAUSEOUS NAUSEA VOMIT '+
+  'THROW DIZZY WEIRD WORRIED CONFUSED ANGRY AFRAID STRESSED LONELY READY RELAX RELAXED LOVED UNWELL SHAKING COUGHING CHOKING RESTLESS SWEAT SWEATY SWEATING BREATHLESS '+
+  'HICCUPS DOC DR RN PT OT IV ICU BP ER MED PILLS PILL SHOT SHOWER BAG GEL PAD MASK TUBES TAPE LINE '+
+  'BAND BEDPAN SHEET BLANKETS FAN SINK ROOM DOOR WINDOW GLASSES AIDS BELL BUTTON PAPER PEN BOARD MARKER WHITEBOARD BOOK TABLET IPAD COMPUTER '+
+  'SCREEN CHARGER BATTERY CLOCK SOUP TEA COFFEE JUICE SODA SNACK TOAST MILK FRESH CHIPS TOWEL SOCKS CLOTHES SHIRT TISSUE SWAB SWABS WASHCLOTH '+
+  'SHAVE BRUSH MOUTHWASH CHAPSTICK MINT DOCTORS NURSES CAREGIVER THERAPY THERAPIST MEDICATION PAINKILLER KIDNEY DIALYSIS TRACH VENT VENTILATOR SUCTIONING BREATHS RESPIRATORY SALIVA MUCUS '+
+  'PHLEGM FLUIDS BLOOD LIVER TRACHEOSTOMY SCAN TESTS SURGERY RESULTS ROLL LIFT LOWER RAISE HIGHER REPOSITION PROP EXTEND ADJUST BEND STRETCH WIGGLE RUB '+
+  'SCRATCH COOL WARMER STRAIGHT WIPE SUCK PUSH PULL MINUTE MINUTES SECOND SECONDS HOUR HOURS NIGHT WEEK MONTH YEAR DATE MONDAY TUESDAY WEDNESDAY '+
+  'THURSDAY FRIDAY SATURDAY SUNDAY BIT LIGHT SUN MOON ROAD CAR TRUCK BUS DRIVE RIDE TRIP GAME PLAY PLAYING HOCKEY BALL FOOTBALL SCHOOL '+
+  'MONEY PAY BILL JOB HOUSE CHURCH NEWS MUSIC VIDEO FRIEND DOGS PET CATS HUG KISS SMILE LAUGH JOKE PRAY WISH HOPE THANKFUL '+
+  'BLESS MOMMY EVER WITHOUT BECAUSE ANYONE EVERYONE SOMEBODY EVERYTHING USUALLY ALWAYS NEAR TOWARD PLACE HURRY WHOS HERES THERES YOULL YOUVE WERENT RUN '+
+  'RAN WIN WON BUN JOG KNEE JOY CRY PEAR FLY GAS BUG BAR RIB POO POOH FED AID KEY FIT BUY MAP '+
+  'HIT ACT ADD LOG TAP LID TIP LAW WAY NET TAX WAR HAT ZIP ATE SET EGG WIT FAT TIE RID SIR '+
+  'SEA BAT PAN POT DUE ODD SHY OIL TOY SHOE TUB JAM SKY BOX DIE TAKES GYM OWE FLU RGB CPR SIP '+
+  'HOP SAT RUG JET SICK JOE SAM ANN JIM TOM DAN BEN BOB TIM JAN JAY SUE RAY LEE KIM JO ED '+
+  'MR MS MRS JR USA GPS SOS ABC XYZ QUICK BROWN FOX JUMPS LAZY WORLD APP WONDERFUL BEAUTIFUL SENTENCE SPACES SPACE AUTO '+
+  'CORRECT TYPE TYPING WORD WORDS SPELL SPELLING'
+).split(' '));
+// For these compounds the verb or short phrase is more useful in conversation.
+const separated=new Set(['TURNON','TURNOFF','GETUP','INHERE','GOODNIGHT','CELLPHONE']);
+const commonPrefixes=new Set();
+for(const w of [...familiar,...conversational]){
+  for(let n=2;n<w.length;n++)commonPrefixes.add(w.slice(0,n));
+}
+const follow={
+  I:['NEED','WANT','AM'],IM:['TIRED','COLD','HOT'],AM:['TIRED','COLD','HOT'],
+  NEED:['HELP','WATER','REST'],WANT:['TO','WATER','YOU'],MY:['NURSE','GLASSES','FAMILY'],
+  PLEASE:['HELP','WAIT','STOP'],HELP:['ME','PLEASE'],THANK:['YOU'],LOVE:['YOU'],
+  CANT:['BREATHE','SLEEP','MOVE'],DONT:['WANT','KNOW','UNDERSTAND'],FEEL:['SICK','BETTER','COLD'],
+  CAN:['YOU','I'],CALL:['MY','THE'],GET:['MY','THE','ME'],TOO:['HOT','COLD'],IN:['PAIN','BED'],
+  MOVE:['ME','MY'],STAY:['WITH','HERE'],HOLD:['MY','ME'],WITH:['ME','YOU'],SIT:['UP','DOWN']
+};
+const commonPairs=new Set();
+for(const [a,list] of Object.entries(follow))for(const b of list)commonPairs.add(a+' '+b);
+for(const line of [
+  'I CANT BREATHE','I AM IN PAIN','I AM NOT','I AM OK','IM IN PAIN','IM NOT','IM OK','I DONT KNOW','I DO NOT WANT',
+  'I FEEL LIKE','I NEED SOME WATER','I NEED MY','I WANT SOME','I AM SO','I AM A','I DONT WANT TO','CAN YOU HELP ME',
+  'TURN ON THE LIGHTS','TURN OFF THE TV','GET UP','SIT DOWN','GOOD NIGHT','IN HERE','CELL PHONE','HAVE A NICE DAY','AN ICE PACK',
+  'I WANT TO GET UP','I WANT TO USE THE BATHROOM','USE THE PHONE','I NEED TO USE THE RESTROOM','MY NAME IS','IS A TEST','I LOVE YOU TOO','I FEEL BETTER','I HAVE A QUESTION','I WOULD LIKE A','I CAN SEE','I THINK','I WILL','I MISS YOU','I LIKE',
+  'I NEED A NURSE','I NEED ANOTHER','I NEED TO GO TO THE BATHROOM','I WANT TO GO HOME','I WANT A','I WANT MY',
+  'CAN I GET A','CAN YOU PLEASE','WHERE IS MY','HOW ARE YOU','WHAT TIME IS IT','WHAT IS THAT','THIS IS A TEST',
+  'A LITTLE BIT','A LOT OF','OF WATER','A GLASS OF','A CUP OF','A DRINK OF','ICE CREAM','ICE CHIPS','ICE WATER',
+  'MY HEAD HURTS','MY BACK HURTS','MY MOUTH IS DRY','GET MY NURSE','ON MY SIDE','PAIN MEDS','NO MORE','NO THANK YOU',
+  'YES PLEASE','RIGHT NOW','TO SLEEP','TO SIT UP','TO TALK','TO SEE','GOOD MORNING','HARD TO BREATHE','LET ME REST'
+]){
+  const tokens=line.split(' ');
+  for(let k=1;k<tokens.length;k++)commonPairs.add(tokens[k-1]+' '+tokens[k]);
+}
+const likelyStarts=new Map();
+for(const pair of commonPairs){
+  const [first,second]=pair.split(' ');
+  if(!likelyStarts.has(first))likelyStarts.set(first,new Set());
+  for(let length=1;length<second.length;length++)likelyStarts.get(first).add(second.slice(0,length));
+}
+function weight(w){
+  if(separated.has(w))return Infinity;
+  if(familiar.has(w))return w.length===1?4.6:4;
+  if(conversational.has(w))return 5;
+  if(window.boardEnglish?.has(w))return 7;
+  if(window.boardNames?.has(w))return 8;
+  return Infinity;
+}
+function splitRun(run){
+  // Dynamic programming scores complete words, then leaves a word still
+  // being typed intact. The bounded search avoids trying every partition.
+  const n=run.length;
+  if(n<3||familiar.has(run)||conversational.has(run))return run;
+  if(n<=26&&!separated.has(run)){
+    if(window.boardEnglish?.has(run))return run;
+    // A short lead-in followed by a common word is usually conversational.
+    if(window.boardNames?.has(run)&&!['MY','I','IM'].some(w=>run.startsWith(w)&&familiar.has(run.slice(w.length))))return run;
+  }
+  const best=Array(n+1).fill(Infinity),from=[],last=[];
+  best[0]=0;last[0]='';
+  for(let i=0;i<n;i++){
+    if(!Number.isFinite(best[i]))continue;
+    for(let j=i+1;j<=Math.min(n,i+27);j++){
+      const w=run.slice(i,j);
+      const cost=weight(w);
+      if(!Number.isFinite(cost)||(last[i].length===1&&w.length===1))continue;
+      const step=best[i]+cost-(i&&commonPairs.has(last[i]+' '+w)?1.45:0);
+      if(step<best[j]){best[j]=step;from[j]=i;last[j]=w}
+    }
+  }
+  let end=n,score=best[n];
+  if(!Number.isFinite(best[n])&&commonPrefixes.has(run))return run;
+  // A strong prefix can be a better explanation than two unrelated
+  // words while typing. For example, I NEED SOMET can become SOMETHING.
+  for(let j=Math.max(1,n-16);j<n;j++){
+    if(!last[j])continue;
+    const tail=run.slice(j);
+    const expected=likelyStarts.get(last[j])?.has(tail);
+    if(!expected&&!commonPrefixes.has(tail))continue;
+    if(!from[j]&&j<3&&!expected&&!(j===1&&last[j]==='I'&&tail.length>=3))continue;
+    const trial=best[j]+(expected?3.95:5.7);
+    if(trial<score){score=trial;end=j}
+  }
+  if(end===n&&!last[n]){
+    while(end>0&&!last[end])end--;
+    if(!end||(!from[end]&&(end<4||!familiar.has(last[end])))||n-end>18)return run;
+  }
+  const pieces=end===n?[]:[run.slice(end)];
+  for(let at=end;at>0;at=from[at])pieces.push(last[at]);
+  return pieces.reverse().join(' ');
+}
+function formatDraft(){
+  spacedDraft=autoSpacing?draft.split(' ').map(splitRun).join(' '):draft;
+}
+function syncSpacing(){
+  $('autoSpace').setAttribute('aria-checked',String(autoSpacing));
+  $('spacing').checked=autoSpacing;
+  formatDraft();
+}
+function setSpacing(on){
+  hush();autoSpacing=on;syncSpacing();
+  try{localStorage.setItem(spacingKey,on?'on':'off')}catch{}
+  display();
+}
+$('spacing').onchange=()=>setSpacing($('spacing').checked);
+$('autoSpace').onclick=()=>setSpacing(!autoSpacing);
+syncSpacing();
+window.addEventListener('DOMContentLoaded',()=>{formatDraft();if(isSpelling())display()});
+const message=()=>isSpelling()?spacedDraft:reply;
 function note(txt){clearTimeout(toastTimer);$('toast').textContent=txt;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
 function block(){const now=performance.now();if($('guard').checked&&now-lastTap<500)return true;lastTap=now;return false}
 const prefsKey='two-touch-voice-v1';
@@ -454,9 +620,11 @@ function read(sample=false){
   const key=txt.toUpperCase();
   if(sample==='clip'||(!sample&&!isSpelling()))job.clip=recordings.get(key);
   const known=w=>Object.prototype.hasOwnProperty.call(window.wordAudio||{},w);
-  const local=selectedVoice(),hasClip=known(key)||key.split(/ +/).every(known);
+  // A typed phrase can match a built-in clip even without punctuation.
+  const clipKey=known(key)?key:(!sample&&isSpelling()&&Object.keys(window.wordAudio||{}).find(k=>k.replace(/[’'?]/g,'')===key));
+  const local=selectedVoice(),hasClip=clipKey||key.split(/ +/).every(known);
   const voice=local||voices[0];
-  const backup=()=>{if(talking!==job||job.fallback)return;job.fallback=true;clearTimeout(spokenTimer);recorded(txt,job)};
+  const backup=()=>{if(talking!==job||job.fallback)return;job.fallback=true;clearTimeout(spokenTimer);recorded(clipKey||txt,job)};
   if(job.clip||(!local&&hasClip)){backup();return}
   try{
     const synth=window.speechSynthesis;
@@ -551,7 +719,7 @@ function setMode(next){
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
   $('reply').hidden=mode!=='reply';$('phrases').hidden=mode!=='phrases';
   $('spell').hidden=!isSpelling();$('alphabet').hidden=mode!=='abc';$('two').hidden=$('tools').hidden=mode!=='split';
-  $('auto').style.visibility=isSpelling()?'hidden':'visible';
+  $('auto').hidden=isSpelling();$('autoSpace').hidden=!isSpelling();
   display();
 }
 function chooseQuick(txt){
@@ -596,16 +764,25 @@ function updateSpell(){
     else {const group=trail[trail.length-1];const n=Math.ceil(group.length/2);choices=[group.slice(0,n),group.slice(n)]}
     drawGroup($('left'),choices[0]);drawGroup($('right'),choices[1]);
   }
-  const prefix=draft.split(' ').pop();
-  const matches=prefix?words.filter(w=>w.startsWith(prefix)&&w.length>prefix.length).slice(0,3):['I','NEED','PLEASE'];
+  const prefix=spacedDraft.split(' ').pop();
+  const lastWord=prefix||spacedDraft.trimEnd().split(' ').pop();
+  const next=autoSpacing&&lastWord&&(lastWord!=='I'||spacedDraft.trimEnd()==='I')?follow[lastWord]:null;
+  const matches=next||(prefix?words.filter(w=>w.startsWith(prefix)&&w.length>prefix.length).slice(0,3):['I','NEED','PLEASE']);
   $('suggestions').hidden=!$('predict').checked;
-  if(!matches.length){const cue=document.createElement('span');cue.style.cssText='grid-column:1/-1;align-self:center;text-align:center;font-weight:600;color:#3a5177;font-size:clamp(16px,2vw,23px)';cue.textContent='Tap Space to finish the word.';$('suggestions').replaceChildren(cue);return;}
+  if(!matches.length){
+    const cue=document.createElement('span');cue.style.cssText='grid-column:1/-1;align-self:center;text-align:center;font-weight:600;color:#3a5177;font-size:clamp(16px,2vw,23px)';
+    cue.textContent=autoSpacing?'Keep typing. Spaces are automatic.':'Tap Space to finish the word.';$('suggestions').replaceChildren(cue);return;
+  }
   $('suggestions').replaceChildren(...matches.map(w=>{
-    const b=makeButton(w,'',()=>{if(!block())edit(draft.slice(0,draft.length-prefix.length)+w+' ')});
+    const b=makeButton(w,'',()=>{
+      if(block())return;
+      // Append only missing letters. Leave every earlier keystroke untouched.
+      edit(draft+(next?(prefix?' ':'')+w:w.slice(prefix.length))+' ');
+    });
     b.setAttribute('aria-label','Add word '+w);return b
   }));
 }
-function edit(txt){hush();draft=txt;trail=[];display()}
+function edit(txt){hush();draft=txt;formatDraft();trail=[];display()}
 function action(x){
   if(x==='Speak'){trail=[];updateSpell();if(!draft)note('Choose a letter first.');else read();return}
   if(x==='Delete'){edit(draft.slice(0,-1));return}
